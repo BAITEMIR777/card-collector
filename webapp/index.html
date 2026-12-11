@@ -119,9 +119,7 @@
   #pack.off, #coll.off { transform: translateX(24%); }
 
   /* ---------- Коллекция ---------- */
-  .sub { margin: 8px 0 16px; color: var(--hint); font-size: 14px; }
-  .sub b { color: var(--gold); font-weight: 600; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; padding-bottom: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; padding: 18px 0 8px; }
   .cc { position: relative; opacity: 0; transform: translateY(10px); animation: rise .5s var(--ease) forwards; }
   .cc img { width: 100%; aspect-ratio: 300 / 419; display: block; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .45)); }
   .cc .x { position: absolute; top: 4%; right: 2%; padding: 3px 7px; border-radius: 999px;
@@ -159,6 +157,12 @@
   .pack-box.charging::before { animation: none; transform: scale(1.25); opacity: 1; transition: transform .6s; }
   @keyframes charge { 0% { transform: translate(-2px, 1px) rotate(-1deg); } 50% { transform: translate(2px, -1px) rotate(1deg); } 100% { transform: translate(-2px, 1px) rotate(-1deg); } }
   .pack-box.torn { animation: none; pointer-events: none; }
+  /* Паков нет: пак погашен, как в первой версии */
+  .pack-box.empty { animation: none; opacity: .35; filter: grayscale(.8); cursor: default; }
+  .pack-box.empty::before { display: none; }
+  .empty-note { margin: 6px auto 0; max-width: 280px; text-align: center; color: var(--hint); font-size: 14px; line-height: 1.5; position: relative; z-index: 5; }
+  .empty-note b { color: var(--gold); font-weight: 600; }
+  .empty-note[hidden] { display: none; }
   .pack-box.torn::before { opacity: 0; transition: opacity .3s; }
   .pack-box.torn .top { animation: tear-top .7s cubic-bezier(.3, .6, .4, 1) forwards; }
   .pack-box.torn .bot { animation: tear-bot .8s cubic-bezier(.5, 0, .7, .4) .08s forwards; }
@@ -343,6 +347,7 @@
       <div class="caption" id="caption"></div>
     </div>
     <p class="hint blink" id="hint">Нажми на пак, чтобы открыть</p>
+    <p class="empty-note" id="empty-note" hidden>Решай задания в боте и получай ⭐<br><b>10⭐ = 1 пак</b></p>
     <div class="pack-actions" id="pack-actions" hidden>
       <button class="btn btn-gold" id="again">Открыть ещё</button>
       <button class="btn btn-ghost" id="done">Готово</button>
@@ -357,7 +362,6 @@
       </button>
       <h2>Моя коллекция</h2>
     </div>
-    <p class="sub" id="coll-sub">&nbsp;</p>
     <div class="grid" id="grid"></div>
   </section>
 </div>
@@ -466,14 +470,11 @@
     if (state.packs <= 0) throw Object.assign(new Error('no_packs'), { code: 'no_packs' });
     demoCards = demoCards || await loadCards();
     const pick = (cat) => { const pool = demoCards.filter((c) => c.category === cat); return pool[Math.floor(Math.random() * pool.length)]; };
-    // Как на сервере: 1–3 золото, 4–5 особые; 10% — пятая икона, 2% — обе. ?demo=icon — пятая точно икона.
-    const r = params.get('demo') === 'icon' ? 0.05 : Math.random();
-    const byRating = (a, b) => a.rating - b.rating;
-    const list = [
-      ...['золото', 'золото', 'золото'].map(pick).sort(byRating),
-      ...[r < 0.02 ? 'иконы' : 'особые', r < 0.1 ? 'иконы' : 'особые'].map(pick)
-        .sort((a, b) => (a.category === 'иконы') - (b.category === 'иконы') || byRating(a, b)),
-    ];
+    // Как на сервере: каждая карточка отдельно — золото 65%, особая 28%, икона 7%. ?demo=icon — одна икона точно.
+    const roll = () => { const r = Math.random(); return r < 0.65 ? 'золото' : r < 0.93 ? 'особые' : 'иконы'; };
+    const cats = [roll(), roll(), roll(), roll(), params.get('demo') === 'icon' ? 'иконы' : roll()];
+    const W = { 'золото': 1, 'особые': 2, 'иконы': 3 };
+    const list = cats.map(pick).sort((a, b) => W[a.category] - W[b.category] || a.rating - b.rating);
     if (demoOwned) list.forEach((c) => demoOwned.set(c.id, (demoOwned.get(c.id) || 0) + 1));
     await new Promise((r) => setTimeout(r, 400));
     return { packs_left: state.packs - 1, collection: state.cards + 5, cards: list };
@@ -520,7 +521,20 @@
     $('dots').classList.add('hide');
     $('dots').querySelectorAll('i').forEach((d) => d.classList.remove('on'));
     $('pack-actions').hidden = true;
+    $('empty-note').hidden = true;
     setHint('Нажми на пак, чтобы открыть', true);
+  }
+
+  // Паков нет: погасший пак, подсказка и кнопка «Готово»
+  function showEmpty() {
+    resetPack();
+    phase = 'empty';
+    packBox.classList.add('empty');
+    setHint('Паки закончились');
+    $('empty-note').hidden = false;
+    $('again').hidden = true;
+    $('done').className = 'btn btn-gold';
+    $('pack-actions').hidden = false;
   }
 
   function setHint(text, blink) {
@@ -551,9 +565,9 @@
     } catch (e) {
       packBox.classList.remove('charging');
       phase = 'sealed'; busy = false;
+      if (e.code === 'no_packs') { state.packs = 0; renderCounts(); showEmpty(); return; }
       setHint('Нажми на пак, чтобы открыть', true);
       toast(ERRORS[e.code] || 'Не получилось открыть пак, попробуй ещё раз');
-      if (e.code === 'no_packs') { state.packs = 0; renderCounts(); setTimeout(() => show('home'), 900); }
       return;
     }
 
@@ -681,8 +695,7 @@
   $('open-pack').addEventListener('click', () => {
     haptic.tap('medium');
     if (!inTelegram && !demo) return toast(ERRORS.no_telegram);
-    if (state.packs <= 0) return toast('Паки закончились');
-    resetPack();
+    if (state.packs <= 0) showEmpty(); else resetPack();
     show('pack');
   });
   $('collection').addEventListener('click', () => {
@@ -696,15 +709,13 @@
   // ---------- Моя коллекция ----------
   const CAT_ORDER = { 'иконы': 0, 'особые': 1, 'золото': 2 };
   async function loadCollection() {
-    const grid = $('grid'), sub = $('coll-sub');
+    const grid = $('grid');
     grid.innerHTML = '<div class="empty">Загружаем коллекцию…</div>';
     try {
       const [d, cards] = await Promise.all([api('collection'), loadCards()]);
       const byId = new Map(cards.map((c) => [c.id, c]));
       const owned = d.cards.filter((o) => byId.has(o.id)).map((o) => ({ ...byId.get(o.id), n: o.n }));
       owned.sort((a, b) => b.rating - a.rating || CAT_ORDER[a.category] - CAT_ORDER[b.category] || a.name.localeCompare(b.name));
-      sub.innerHTML = 'Уникальных: <b></b> из ' + cards.length;
-      sub.querySelector('b').textContent = owned.length;
       grid.innerHTML = '';
       if (!owned.length) { grid.innerHTML = '<div class="empty">Пока пусто — открой первый пак</div>'; return; }
       owned.forEach((c, i) => {
@@ -719,7 +730,6 @@
         grid.append(el);
       });
     } catch (e) {
-      sub.innerHTML = '&nbsp;';
       grid.innerHTML = '<div class="empty"></div>';
       grid.firstChild.textContent = ERRORS[e.code] || 'Не получилось загрузить коллекцию';
     }

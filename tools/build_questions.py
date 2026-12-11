@@ -3,7 +3,7 @@
 Только мужской футбол, только известные игроки и общеизвестные факты.
 «Играл за клуб» — за всю карьеру (так вопрос не устаревает после трансферов).
 В вопросах про чемпионат мира «нет» стоит только у завершивших карьеру игроков.
-Запуск: python tools/build_questions.py
+Запуск: python3 tools/build_questions.py (потом задеплоить telegram_bot)
 """
 
 import json
@@ -11,7 +11,7 @@ import random
 from pathlib import Path
 
 rnd = random.Random(7)
-OUT = Path(__file__).resolve().parent.parent / "questions.json"
+OUT = Path(__file__).resolve().parent.parent / "supabase" / "functions" / "telegram_bot" / "questions.json"
 questions = []
 
 
