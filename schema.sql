@@ -5,7 +5,7 @@ create table if not exists public.users (
     telegram_id   bigint primary key,
     username      text,
     packs_left    integer not null default 3 check (packs_left >= 0),
-    points        integer not null default 0,
+    coins         integer not null default 0,   -- монеты за задания (шаг 6)
     registered_at timestamptz not null default now()
 );
 

@@ -63,8 +63,9 @@
   h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
   .lead { margin: 12px auto 0; max-width: 300px; color: var(--hint); font-size: 15px; line-height: 1.5; }
 
-  /* Юзернейм: каждая буква в тонком золотом кольце, как Ⓑ. Одна строка. */
-  .name { white-space: nowrap; letter-spacing: 0; }
+  /* Юзернейм: каждая буква в тонком золотом кольце, как Ⓑ. Отдельной строкой под «Привет,»;
+     длинный ник переносится (между кольцами стоят невидимые пробелы нулевой ширины). */
+  .name { display: block; margin-top: .22em; line-height: 1.25; letter-spacing: 0; }
   .circ {
     /* inline-block + overflow:hidden → базовая линия = нижний край кольца,
        значит vertical-align точно ставит кольцо относительно строки: от -0.1em до высоты прописных. */
@@ -115,43 +116,18 @@
   .screen { transition: transform .55s var(--ease), opacity .45s var(--ease); }
   .screen.off { opacity: 0; pointer-events: none; }
   #home.off { transform: translateX(-24%) scale(.98); }
-  #pack.off, #rating.off { transform: translateX(24%); }
+  #pack.off, #coll.off { transform: translateX(24%); }
 
-  /* ---------- Главный экран: очки, кнопки ---------- */
-  .rankline { margin-top: 12px; font-size: 15px; font-weight: 600; color: var(--gold); letter-spacing: .02em; }
-  .rankline[hidden] { display: none; }
-  .rankline span { color: var(--hint); font-weight: 400; margin: 0 6px; }
-  .row2 { display: flex; gap: 12px; }
-  .row2 .btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-  .row2 .btn svg { width: 18px; height: 18px; }
-  .link { align-self: center; margin-top: 4px; padding: 8px 14px; background: none; color: var(--hint); font-size: 14px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
-  .link:active { color: var(--gold); }
-
-  /* ---------- Рейтинг ---------- */
-  #rating .sub { margin: 8px 0 18px; color: var(--hint); font-size: 14px; }
-  .board { display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px; }
-  .prow {
-    display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px;
-    background: linear-gradient(160deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
-    border: 1px solid var(--line);
-    opacity: 0; transform: translateY(10px); animation: rise .5s var(--ease) forwards;
-  }
-  .prow.me { border: 1.5px solid var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 106, .12), 0 8px 24px -10px rgba(212, 175, 106, .5); }
-  .place { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 700; color: var(--hint); }
-  .place.m1, .place.m2, .place.m3 { color: #17130b; box-shadow: inset 0 -2px 4px rgba(0, 0, 0, .25), inset 0 2px 3px rgba(255, 255, 255, .55), 0 4px 12px -4px rgba(0, 0, 0, .6); }
-  .place.m1 { background: radial-gradient(circle at 32% 28%, #fff1c8, #e2b85e 55%, #9c7427); }
-  .place.m2 { background: radial-gradient(circle at 32% 28%, #ffffff, #c4c8cf 55%, #7d828b); }
-  .place.m3 { background: radial-gradient(circle at 32% 28%, #ffd9b8, #c9844f 55%, #7f4a22); }
-  .pname { flex: 1; min-width: 0; }
-  .pname b { display: block; font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pname small { display: block; margin-top: 2px; font-size: 12px; color: var(--hint); }
-  .pname em { font-style: normal; color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .08em; margin-left: 6px; }
-  .pts { text-align: right; }
-  .pts b { display: block; font-size: 18px; font-weight: 700; color: var(--gold); letter-spacing: -.01em; }
-  .pts small { font-size: 11px; color: var(--hint); }
-  .gap { text-align: center; color: var(--hint); letter-spacing: .4em; padding: 2px 0; }
-  .mine { position: sticky; bottom: 0; padding-top: 10px; background: linear-gradient(180deg, transparent, var(--bg) 30%); }
-  .empty { text-align: center; color: var(--hint); font-size: 14px; padding: 40px 0; }
+  /* ---------- Коллекция ---------- */
+  .sub { margin: 8px 0 16px; color: var(--hint); font-size: 14px; }
+  .sub b { color: var(--gold); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; padding-bottom: 8px; }
+  .cc { position: relative; opacity: 0; transform: translateY(10px); animation: rise .5s var(--ease) forwards; }
+  .cc img { width: 100%; aspect-ratio: 300 / 419; display: block; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .45)); }
+  .cc .x { position: absolute; top: 4%; right: 2%; padding: 3px 7px; border-radius: 999px;
+    background: rgba(15, 14, 12, .9); border: 1px solid var(--gold); color: var(--gold-hi);
+    font-size: 12px; font-weight: 700; line-height: 1.2; box-shadow: 0 4px 10px rgba(0, 0, 0, .5); }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--hint); font-size: 14px; padding: 40px 0; }
 
   /* ---------- Экран пака ---------- */
   #pack { padding-bottom: calc(20px + env(safe-area-inset-bottom)); overflow: hidden; }
@@ -332,8 +308,7 @@
       <div class="brand in d1">Card Collector</div>
       <div class="est in d1">FOOTBALL · LEGENDS</div>
       <div class="divider in d2"><span></span>✦<span></span></div>
-      <h1 class="in d2" id="greet">Привет, <span class="name" id="name"></span>!</h1>
-      <div class="rankline in d2" id="rankline" hidden></div>
+      <h1 class="in d2" id="greet">Привет,<span class="name" id="name"></span></h1>
       <p class="lead in d3">Собирай карточки легенд футбола</p>
       <div class="features in d4">
         <div class="feature"><b id="f-packs">0</b><span id="f-packs-label">паков</span></div>
@@ -344,17 +319,7 @@
     <div class="spacer"></div>
     <div class="actions in d5">
       <button class="btn btn-gold" id="open-pack">Открыть пак</button>
-      <div class="row2">
-        <button class="btn btn-ghost" id="open-rating">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg>
-          Рейтинг
-        </button>
-        <button class="btn btn-ghost" id="quests">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
-          Задания
-        </button>
-      </div>
-      <button class="link" id="collection">Моя коллекция</button>
+      <button class="btn btn-ghost" id="collection">Моя коллекция</button>
     </div>
   </section>
 
@@ -384,16 +349,16 @@
     </div>
   </section>
 
-  <!-- Экран 3: рейтинг -->
-  <section class="screen off" id="rating" aria-hidden="true">
+  <!-- Экран 3: моя коллекция -->
+  <section class="screen off" id="coll" aria-hidden="true">
     <div class="topbar">
-      <button class="back" id="rating-back" aria-label="Назад">
+      <button class="back" id="coll-back" aria-label="Назад">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
-      <h2>Рейтинг</h2>
+      <h2>Моя коллекция</h2>
     </div>
-    <p class="sub">Очки — сумма рейтингов всех твоих карточек</p>
-    <div class="board" id="board"></div>
+    <p class="sub" id="coll-sub">&nbsp;</p>
+    <div class="grid" id="grid"></div>
   </section>
 </div>
 
@@ -420,7 +385,8 @@
   // Array.from делит по символам Юникода — русские буквы и эмодзи не ломаются.
   const nameEl = $('name');
   nameEl.setAttribute('aria-label', username);
-  Array.from(username).forEach((ch) => {
+  Array.from(username).forEach((ch, idx) => {
+    if (idx) nameEl.append('\u200B');   // здесь можно перенести строку
     const c = document.createElement('span');
     c.className = 'circ';
     c.setAttribute('aria-hidden', 'true');
@@ -435,15 +401,7 @@
     nameEl.append(c);
   });
 
-  // Всё в одну строку: если не влезает — уменьшаем заголовок.
-  function fitGreeting() {
-    const h1 = $('greet');
-    h1.style.whiteSpace = 'nowrap';
-    let size = 34;
-    h1.style.fontSize = size + 'px';
-    const max = h1.parentElement.clientWidth;
-    while (h1.scrollWidth > max && size > 16) h1.style.fontSize = (--size) + 'px';
-  }
+  nameEl.append('!');
 
   // ---------- Цифры ----------
   function plural(n, one, few, many) {
@@ -491,26 +449,32 @@
     return d;
   }
 
-  let demoCards;
+  let demoCards, demoOwned;
+  let allCards;
+  const loadCards = async () => (allCards = allCards || await (await fetch('cards.json')).json());
   async function demoApi(action, fn) {
-    if (fn === 'leaderboard') {
-      const names = ['Leo_10', 'Кэп', 'GoldenBoot', 'Мария', 'Zizou', 'Стрелец', 'Neo', 'Ultra77'];
-      const top = names.map((n, i) => ({ place: i + 1, username: n, points: 2400 - i * 230, cards: 30 - i * 3, me: false }));
-      top.splice(3, 0, { place: 4, username, points: 1700, cards: 20, me: true });
-      top.forEach((r, i) => { r.place = i + 1; });
-      return { top, me: top[3] };
+    if (action === 'collection') {
+      demoCards = demoCards || await loadCards();
+      if (!demoOwned) {   // для демо: случайные 14 карточек, у некоторых дубликаты
+        demoOwned = new Map();
+        const some = demoCards.slice().sort(() => Math.random() - 0.5).slice(0, 14);
+        for (let i = 0; i < 20; i++) { const c = some[i % 14]; demoOwned.set(c.id, (demoOwned.get(c.id) || 0) + 1); }
+      }
+      return { cards: [...demoOwned].map(([id, n]) => ({ id, n })) };
     }
-    if (action === 'state') return { packs_left: state.packs, collection: state.cards, points: null, place: null };
+    if (action === 'state') return { packs_left: state.packs, collection: state.cards };
     if (state.packs <= 0) throw Object.assign(new Error('no_packs'), { code: 'no_packs' });
-    demoCards = demoCards || await (await fetch('cards.json')).json();
-    const pick = () => {
-      const r = Math.random();
-      const cat = r < 0.6 ? 'золото' : r < 0.9 ? 'особые' : 'иконы';
-      const pool = demoCards.filter((c) => c.category === cat);
-      return pool[Math.floor(Math.random() * pool.length)];
-    };
-    const forced = params.get('demo') === 'icon';   // ?demo=icon — третья карточка гарантированно икона
-    const list = [pick(), pick(), forced ? demoCards.find((c) => c.category === 'иконы') : pick(), pick(), pick()];
+    demoCards = demoCards || await loadCards();
+    const pick = (cat) => { const pool = demoCards.filter((c) => c.category === cat); return pool[Math.floor(Math.random() * pool.length)]; };
+    // Как на сервере: 1–3 золото, 4–5 особые; 10% — пятая икона, 2% — обе. ?demo=icon — пятая точно икона.
+    const r = params.get('demo') === 'icon' ? 0.05 : Math.random();
+    const byRating = (a, b) => a.rating - b.rating;
+    const list = [
+      ...['золото', 'золото', 'золото'].map(pick).sort(byRating),
+      ...[r < 0.02 ? 'иконы' : 'особые', r < 0.1 ? 'иконы' : 'особые'].map(pick)
+        .sort((a, b) => (a.category === 'иконы') - (b.category === 'иконы') || byRating(a, b)),
+    ];
+    if (demoOwned) list.forEach((c) => demoOwned.set(c.id, (demoOwned.get(c.id) || 0) + 1));
     await new Promise((r) => setTimeout(r, 400));
     return { packs_left: state.packs - 1, collection: state.cards + 5, cards: list };
   }
@@ -526,22 +490,11 @@
   let current = 'home';
   function show(name) {
     current = name;
-    ['home', 'pack', 'rating'].forEach((id) => {
+    ['home', 'pack', 'coll'].forEach((id) => {
       $(id).classList.toggle('off', id !== name);
       $(id).setAttribute('aria-hidden', id !== name);
     });
     if (inTelegram) name === 'home' ? tg.BackButton.hide() : tg.BackButton.show();
-  }
-
-  // ---------- Очки и место ----------
-  function renderRank() {
-    const el = $('rankline');
-    if (state.points == null || state.place == null) { el.hidden = true; return; }
-    el.textContent = '';
-    el.append(`#${state.place}`);
-    const dot = document.createElement('span'); dot.textContent = '·';
-    el.append(dot, `${state.points} ${plural(state.points, 'очко', 'очка', 'очков')}`);
-    el.hidden = false;
   }
 
   // ---------- Открытие пака ----------
@@ -607,7 +560,6 @@
     pulled = result.cards;
     state.packs = result.packs_left;
     state.cards = result.collection;
-    if (result.points != null) { state.points = result.points; state.place = result.place; renderRank(); }
     renderCounts(true);
 
     // Разрыв
@@ -733,62 +685,43 @@
     resetPack();
     show('pack');
   });
-  $('collection').addEventListener('click', () => { haptic.tap(); toast('⚽ Скоро появится'); });
-  $('quests').addEventListener('click', () => { haptic.tap(); toast('⚽ Скоро появится'); });
-  $('open-rating').addEventListener('click', () => {
+  $('collection').addEventListener('click', () => {
     haptic.tap();
     if (!inTelegram && !demo) return toast(ERRORS.no_telegram);
-    show('rating');
-    loadRating();
+    show('coll');
+    loadCollection();
   });
-  $('rating-back').addEventListener('click', () => { haptic.tap(); show('home'); });
+  $('coll-back').addEventListener('click', () => { haptic.tap(); show('home'); });
 
-  // ---------- Рейтинг ----------
-  function playerRow(r, i = 0) {
-    const row = document.createElement('div');
-    row.className = 'prow' + (r.me ? ' me' : '');
-    row.style.animationDelay = Math.min(i, 12) * 0.035 + 's';
-    const place = document.createElement('div');
-    place.className = 'place' + (r.place <= 3 ? ` m${r.place}` : '');
-    place.textContent = r.place;
-    const name = document.createElement('div');
-    name.className = 'pname';
-    const b = document.createElement('b');
-    b.textContent = r.username;           // textContent — ник не интерпретируется как HTML
-    if (r.me) { const em = document.createElement('em'); em.textContent = 'ТЫ'; b.append(em); }
-    const small = document.createElement('small');
-    small.textContent = `${r.cards} ${plural(r.cards, 'карточка', 'карточки', 'карточек')}`;
-    name.append(b, small);
-    const pts = document.createElement('div');
-    pts.className = 'pts';
-    pts.innerHTML = '<b></b><small></small>';
-    pts.querySelector('b').textContent = r.points;
-    pts.querySelector('small').textContent = plural(r.points, 'очко', 'очка', 'очков');
-    row.append(place, name, pts);
-    return row;
-  }
-
-  async function loadRating() {
-    const board = $('board');
-    board.innerHTML = '<div class="empty">Загружаем рейтинг…</div>';
+  // ---------- Моя коллекция ----------
+  const CAT_ORDER = { 'иконы': 0, 'особые': 1, 'золото': 2 };
+  async function loadCollection() {
+    const grid = $('grid'), sub = $('coll-sub');
+    grid.innerHTML = '<div class="empty">Загружаем коллекцию…</div>';
     try {
-      const d = await api(null, 'leaderboard');
-      board.innerHTML = '';
-      if (!d.top.length) { board.innerHTML = '<div class="empty">Пока никого нет</div>'; return; }
-      d.top.forEach((r, i) => board.append(playerRow(r, i)));
-      // Меня нет в топ-50 — показываем мою строку отдельно внизу
-      if (d.me && !d.top.some((r) => r.me)) {
-        const gap = document.createElement('div');
-        gap.className = 'gap'; gap.textContent = '···';
-        const mine = document.createElement('div');
-        mine.className = 'mine';
-        mine.append(playerRow({ ...d.me, me: true }, d.top.length));
-        board.append(gap, mine);
-      }
-      if (d.me) { state.points = d.me.points; state.place = d.me.place; renderRank(); }
+      const [d, cards] = await Promise.all([api('collection'), loadCards()]);
+      const byId = new Map(cards.map((c) => [c.id, c]));
+      const owned = d.cards.filter((o) => byId.has(o.id)).map((o) => ({ ...byId.get(o.id), n: o.n }));
+      owned.sort((a, b) => b.rating - a.rating || CAT_ORDER[a.category] - CAT_ORDER[b.category] || a.name.localeCompare(b.name));
+      sub.innerHTML = 'Уникальных: <b></b> из ' + cards.length;
+      sub.querySelector('b').textContent = owned.length;
+      grid.innerHTML = '';
+      if (!owned.length) { grid.innerHTML = '<div class="empty">Пока пусто — открой первый пак</div>'; return; }
+      owned.forEach((c, i) => {
+        const el = document.createElement('div');
+        el.className = 'cc';
+        el.style.animationDelay = Math.min(i, 15) * 0.03 + 's';
+        const im = document.createElement('img');
+        im.loading = 'lazy'; im.decoding = 'async';
+        im.src = imgUrl(c); im.alt = `${c.name}, ${c.rating}`;
+        el.append(im);
+        if (c.n > 1) { const x = document.createElement('span'); x.className = 'x'; x.textContent = '×' + c.n; el.append(x); }
+        grid.append(el);
+      });
     } catch (e) {
-      board.innerHTML = '<div class="empty"></div>';
-      board.firstChild.textContent = ERRORS[e.code] || 'Не получилось загрузить рейтинг';
+      sub.innerHTML = '&nbsp;';
+      grid.innerHTML = '<div class="empty"></div>';
+      grid.firstChild.textContent = ERRORS[e.code] || 'Не получилось загрузить коллекцию';
     }
   }
 
@@ -804,14 +737,11 @@
   // Ссылка из старого сообщения бота может быть устаревшей — уточняем цифры у сервера.
   if (inTelegram) {
     api('state').then((d) => {
-      state.packs = d.packs_left; state.cards = d.collection; state.points = d.points; state.place = d.place;
-      renderCounts(); renderRank();
+      state.packs = d.packs_left; state.cards = d.collection;
+      renderCounts();
     }).catch(() => {});
   }
 
-  fitGreeting();
-  window.addEventListener('resize', fitGreeting);
-  if (document.fonts) document.fonts.ready.then(fitGreeting);
 </script>
 </body>
 </html>

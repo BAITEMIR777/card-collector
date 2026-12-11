@@ -1,20 +1,32 @@
 // Supabase Edge Function: open_pack
-// Вызывается из мини-приложения. Проверяет Telegram initData, открывает пак на сервере
-// и присылает в чат список выпавших карточек и текущий рейтинг.
+// Вызывается из мини-приложения. Проверяет Telegram initData, открывает пак на сервере,
+// присылает в чат лучшую карточку и отдаёт коллекцию игрока.
 //
-// POST { initData: string, action?: "open" | "state" }
-//   open  → { packs_left, collection, cards: [...], points, place }
-//   state → { packs_left, collection, points, place }
+// POST { initData: string, action?: "open" | "state" | "collection" }
+//   open       → { packs_left, collection, cards: [...] }   (карточки — от слабой к сильной)
+//   state      → { packs_left, collection }
+//   collection → { cards: [{ id, n }] }                       (n — сколько штук этой карточки)
 
-import { BOT_TOKEN, DB, dbGet, dbHeaders, esc, getRank, json, plural, readTelegramRequest, type Rank } from "../_shared/common.ts";
+import { BOT_TOKEN, DB, dbGet, dbHeaders, esc, json, readTelegramRequest } from "../_shared/common.ts";
+
+type Card = { name: string; rating: number; category: string };
 
 async function getState(telegramId: number) {
-  const [users, rank] = await Promise.all([
-    dbGet<{ packs_left: number }>(`users?telegram_id=eq.${telegramId}&select=packs_left`),
-    getRank(telegramId),
-  ]);
-  if (!users.length || !rank) return null;
-  return { packs_left: users[0].packs_left, collection: rank.cards, points: rank.points, place: rank.place };
+  const r = await fetch(`${DB}/user_cards?telegram_id=eq.${telegramId}&select=id`, {
+    method: "HEAD",
+    headers: { ...dbHeaders, Prefer: "count=exact" },
+  });
+  const collection = Number(r.headers.get("content-range")?.split("/")[1] || 0);
+  const users = await dbGet<{ packs_left: number }>(`users?telegram_id=eq.${telegramId}&select=packs_left`);
+  if (!users.length) return null;
+  return { packs_left: users[0].packs_left, collection };
+}
+
+async function getCollection(telegramId: number) {
+  const rows = await dbGet<{ card_id: number; n: number }>(
+    `user_collection?telegram_id=eq.${telegramId}&select=card_id,n`,
+  );
+  return { cards: rows.map((r) => ({ id: r.card_id, n: r.n })) };
 }
 
 async function openPack(telegramId: number) {
@@ -32,16 +44,14 @@ async function openPack(telegramId: number) {
   return body;
 }
 
-async function sendPackMessage(
-  chatId: number,
-  cards: { name: string; rating: number; version: string }[],
-  rank: Rank | null,
-) {
-  const lines = cards.map((c, i) => `${i + 1}. <b>${esc(c.name)}</b> — ${c.rating}, ${esc(c.version)}`);
-  let text = `Из пака выпали:\n\n${lines.join("\n")}`;
-  if (rank) {
-    text += `\n\nТвой рейтинг: <b>${rank.points} ${plural(rank.points, "очко", "очка", "очков")}</b>, место <b>#${rank.place}</b>`;
-  }
+const CAT_WEIGHT: Record<string, number> = { "золото": 1, "особые": 2, "иконы": 3 };
+
+async function sendPackMessage(chatId: number, cards: Card[]) {
+  // Лучшая — с самым высоким рейтингом; при равенстве — более редкая.
+  const best = cards.reduce((a, b) =>
+    b.rating > a.rating || (b.rating === a.rating && (CAT_WEIGHT[b.category] || 0) >= (CAT_WEIGHT[a.category] || 0)) ? b : a
+  );
+  const text = `🎁 Пак открыт! Лучшая: <b>${esc(best.name)}</b> ${best.rating} ⭐`;
   const resp = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -60,17 +70,19 @@ Deno.serve(async (req) => {
       const state = await getState(user.id);
       return state ? json(state) : json({ error: "no_user" }, 404);
     }
+    if (body.action === "collection") {
+      return json(await getCollection(user.id));
+    }
 
     const result = await openPack(user.id);
     if (result.error) return json(result, result.error === "no_cards" ? 500 : 409);
 
-    const rank = await getRank(user.id).catch(() => null);
     try {
-      await sendPackMessage(user.id, result.cards, rank);
+      await sendPackMessage(user.id, result.cards);
     } catch (e) {
       console.error("Telegram:", e);   // пак уже открыт — ошибка сообщения не должна его отменять
     }
-    return json({ ...result, points: rank?.points ?? null, place: rank?.place ?? null });
+    return json(result);
   } catch (e) {
     console.error(e);
     return json({ error: "server" }, 500);
