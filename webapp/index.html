@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f0e0c">
+<title>Card Collector</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #0f0e0c;
+    --bg2: #1a1815;
+    --card: rgba(255, 255, 255, .035);
+    --line: rgba(212, 175, 106, .18);
+    --tx: #f4efe6;
+    --hint: #948c7e;
+    --gold: #d4af6a;
+    --gold-hi: #f0d49a;
+    --gold-lo: #a8823f;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    color: var(--tx);
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(212, 175, 106, .16), transparent 60%),
+      radial-gradient(80% 50% at 100% 110%, rgba(168, 130, 63, .10), transparent 60%),
+      linear-gradient(180deg, var(--bg2), var(--bg));
+    background-attachment: fixed;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Разметка поля на фоне: центральный круг и средняя линия */
+  .pitch { position: fixed; inset: 0; pointer-events: none; opacity: .5; }
+  .pitch::before {
+    content: ""; position: absolute; left: 50%; top: 58%; width: 120vw; max-width: 640px; aspect-ratio: 1;
+    transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid var(--line);
+  }
+  .pitch::after { content: ""; position: absolute; left: 0; right: 0; top: 58%; height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+
+  .app {
+    position: relative; height: var(--tg-viewport-stable-height, 100vh); max-width: 520px; margin: 0 auto;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: calc(28px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+
+  .brand { font-size: 12px; letter-spacing: .5em; text-transform: uppercase; color: var(--gold); padding-left: .5em; }
+  .divider { display: flex; align-items: center; gap: 10px; margin: 14px 0 22px; color: var(--gold); font-size: 14px; }
+  .divider span { width: 46px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .divider span:last-child { transform: scaleX(-1); }
+
+  /* ---------- Приветствие: каждая буква в золотом кружочке ---------- */
+  .greet { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; --size: 40px; }
+  .word { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 4px; max-width: 100%; }
+  .ball {
+    width: var(--size); height: var(--size); border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: calc(var(--size) * .5); font-weight: 800; line-height: 1; color: #17130b;
+    background: radial-gradient(circle at 32% 28%, var(--gold-hi), var(--gold) 50%, var(--gold-lo));
+    box-shadow: 0 6px 16px -6px rgba(212, 175, 106, .6), inset 0 -3px 6px rgba(0, 0, 0, .25), inset 0 2px 3px rgba(255, 255, 255, .5);
+    opacity: 0; transform: translateY(-30px) scale(.6);
+    animation: drop .6s var(--ease) forwards;
+  }
+  @keyframes drop { 60% { transform: translateY(4px) scale(1.05); opacity: 1; } to { transform: none; opacity: 1; } }
+
+  /* ---------- Счётчик паков ---------- */
+  .packs {
+    margin-top: 26px; display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 18px; border-radius: 999px; background: var(--card); border: 1px solid var(--line);
+    font-size: 15px; color: var(--hint); backdrop-filter: blur(8px);
+  }
+  .packs b { font-size: 22px; color: var(--gold); font-weight: 700; }
+
+  /* ---------- Запечатанный пак ---------- */
+  .stage { flex: 1; display: grid; place-items: center; width: 100%; min-height: 300px; padding: 20px 0 8px; }
+  .pack-wrap { position: relative; animation: float 4s ease-in-out infinite; }
+  .pack-wrap::before {
+    content: ""; position: absolute; inset: -40px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 175, 106, .32), transparent 65%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  .pack { position: relative; display: block; width: min(56vw, 230px); height: auto; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .55)); }
+  .pack-wrap.empty { opacity: .35; filter: grayscale(.8); animation: none; }
+  .pack-wrap.empty::before { display: none; }
+  @keyframes float { 50% { transform: translateY(-10px) rotate(-1.5deg); } }
+  @keyframes pulse { 50% { opacity: .5; transform: scale(.9); } }
+  .shine { animation: sweep 4.5s ease-in-out infinite 1s; }
+  @keyframes sweep { 0%, 55% { transform: translateX(-260px); } 100% { transform: translateX(260px); } }
+
+  .note { margin-top: 6px; font-size: 13px; color: var(--hint); }
+
+  .in { opacity: 0; transform: translateY(16px); animation: rise .8s var(--ease) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .d1 { animation-delay: .5s; } .d2 { animation-delay: .7s; } .d3 { animation-delay: .9s; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } .in, .ball { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<div class="pitch"></div>
+
+<main class="app">
+  <div class="brand">Card Collector</div>
+  <div class="divider"><span></span>⚽<span></span></div>
+
+  <h1 class="greet" id="greet" aria-label="Привет!"></h1>
+
+  <div class="packs in d1" id="packs"></div>
+
+  <div class="stage in d2">
+    <div class="pack-wrap" id="pack-wrap">
+      <!-- Запечатанный пак (оригинальный рисунок) -->
+      <svg class="pack" viewBox="0 0 200 300" role="img" aria-label="Запечатанный пак">
+        <defs>
+          <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f6dfa8"/><stop offset=".35" stop-color="#d4af6a"/>
+            <stop offset=".6" stop-color="#b8904a"/><stop offset="1" stop-color="#7d5f2b"/>
+          </linearGradient>
+          <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#26221c"/><stop offset="1" stop-color="#14120f"/>
+          </linearGradient>
+          <linearGradient id="glare" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="body"><path d="M14 22h172v256H14z"/></clipPath>
+        </defs>
+
+        <!-- зубчатые запайки сверху и снизу -->
+        <path d="M14 22V8L21.2 14L28.3 8L35.5 14L42.7 8L49.8 14L57.0 8L64.2 14L71.3 8L78.5 14L85.7 8L92.8 14L100.0 8L107.2 14L114.3 8L121.5 14L128.7 8L135.8 14L143.0 8L150.2 14L157.3 8L164.5 14L171.7 8L178.8 14L186.0 8V22Z" fill="url(#foil)"/>
+        <path d="M14 278V292L21.2 286L28.3 292L35.5 286L42.7 292L49.8 286L57.0 292L64.2 286L71.3 292L78.5 286L85.7 292L92.8 286L100.0 292L107.2 286L114.3 292L121.5 286L128.7 292L135.8 286L143.0 292L150.2 286L157.3 292L164.5 286L171.7 292L178.8 286L186.0 292V278Z" fill="url(#foil)"/>
+
+        <g clip-path="url(#body)">
+          <rect x="14" y="22" width="172" height="256" fill="url(#foil)"/>
+          <!-- тёмная вставка с разметкой поля -->
+          <rect x="26" y="44" width="148" height="212" rx="10" fill="url(#dark)" stroke="#f0d49a" stroke-opacity=".5"/>
+          <g fill="none" stroke="#d4af6a" stroke-opacity=".28" stroke-width="1.2">
+            <circle cx="100" cy="150" r="34"/><path d="M26 150h148"/>
+            <path d="M70 44v22h60V44M70 256v-22h60v22"/>
+          </g>
+          <!-- мяч -->
+          <g transform="translate(100 140)">
+            <circle r="30" fill="url(#foil)"/>
+            <path d="M0-11 10.5-3.4 6.5 8.9h-13L-10.5-3.4Z" fill="#17130b"/>
+            <g stroke="#17130b" stroke-width="2.2" stroke-linecap="round">
+              <path d="M0-11V-24M10.5-3.4 22.8-7.4M6.5 8.9l7.6 10.5M-6.5 8.9l-7.6 10.5M-10.5-3.4-22.8-7.4"/>
+            </g>
+            <circle r="30" fill="none" stroke="#17130b" stroke-opacity=".35" stroke-width="1.5"/>
+          </g>
+          <text x="100" y="206" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-size="15" font-weight="800" letter-spacing="3" fill="#f0d49a">GOLD PACK</text>
+          <text x="100" y="226" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-size="9" letter-spacing="2.5" fill="#948c7e">CARD COLLECTOR</text>
+          <!-- блик по фольге -->
+          <rect class="shine" x="-40" y="0" width="70" height="300" fill="url(#glare)" transform="skewX(-18)" opacity=".7"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <p class="note in d3" id="note">Открытие паков скоро появится</p>
+</main>
+
+<script>
+  const tg = window.Telegram && window.Telegram.WebApp;
+  const inTelegram = !!(tg && tg.initData);
+  const params = new URLSearchParams(location.search);
+
+  const username = (params.get('username') || '').trim().slice(0, 20) || 'игрок';
+  const packs = Math.max(0, parseInt(params.get('packs'), 10) || 0);
+
+  // Приветствие: каждое слово — группа, каждая буква — свой кружочек.
+  // Array.from делит строку по символам Юникода, поэтому работают и русские буквы, и эмодзи.
+  const greet = document.getElementById('greet');
+  const text = `Привет, ${username}!`;
+  greet.setAttribute('aria-label', text);
+  // Размер кружков подбираем под длину, чтобы длинный юзернейм помещался.
+  // Если слово всё равно не влезает, оно переносится на следующую строку (не меньше 30px).
+  const longest = Math.max(...text.split(/\s+/).map((w) => Array.from(w).length));
+  const width = Math.min(window.innerWidth, 520) - 40;
+  greet.style.setProperty('--size', Math.max(30, Math.min(44, Math.floor((width + 4) / longest) - 4)) + 'px');
+
+  let i = 0;
+  text.split(/\s+/).filter(Boolean).forEach((word) => {
+    const w = document.createElement('span');
+    w.className = 'word';
+    w.setAttribute('aria-hidden', 'true');
+    Array.from(word).forEach((ch) => {
+      const b = document.createElement('span');
+      b.className = 'ball';
+      b.textContent = ch;   // textContent — юзернейм не интерпретируется как HTML
+      b.style.animationDelay = (i++ * 0.045) + 's';
+      w.append(b);
+    });
+    greet.append(w);
+  });
+
+  // Счётчик паков
+  function plural(n) {
+    const a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return 'пак';
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return 'пака';
+    return 'паков';
+  }
+  const packsEl = document.getElementById('packs');
+  if (packs > 0) {
+    packsEl.innerHTML = 'Осталось <b></b> <span></span>';
+    packsEl.querySelector('b').textContent = packs;
+    packsEl.querySelector('span').textContent = plural(packs);
+  } else {
+    packsEl.textContent = 'Паков не осталось';
+    document.getElementById('pack-wrap').classList.add('empty');
+    document.getElementById('note').textContent = 'Новые паки появятся позже';
+  }
+
+  if (tg) {
+    tg.ready();
+    tg.expand();
+    if (inTelegram) {
+      try { tg.setHeaderColor('#1a1815'); tg.setBackgroundColor('#0f0e0c'); } catch (e) {}
+      setTimeout(() => tg.HapticFeedback.impactOccurred('light'), 400);
+    }
+  }
+</script>
+</body>
+</html>
