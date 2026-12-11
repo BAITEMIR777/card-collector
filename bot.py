@@ -9,7 +9,6 @@ import secrets
 import threading
 import time
 import urllib.parse
-from collections import Counter
 from pathlib import Path
 
 import requests
@@ -33,8 +32,10 @@ DB_HEADERS = {
     "Prefer": "return=representation",
 }
 USERNAME_RE = re.compile(r"^[\w .\-]{2,20}$")  # \w включает русские буквы и цифры
-PACK_PRICE = 10       # монет за пак (то же число зашито в buy_pack в базе)
+PACK_PRICE = 10       # звёзд за пак (то же число зашито в buy_pack в базе)
 QUIZ_LIMIT = 50       # вопросов в день (то же число зашито в quiz_next в базе)
+TOTAL_CARDS = len(json.loads((ROOT / "cards.json").read_text(encoding="utf-8")))
+QUESTIONS = json.loads((ROOT / "questions.json").read_text(encoding="utf-8"))
 esc = html.escape
 
 
@@ -51,13 +52,19 @@ def tg(method: str, **params):
 
 
 def send(chat_id: int, text: str, markup=None):
-    tg("sendMessage", chat_id=chat_id, text=text, parse_mode="HTML",
-       **({"reply_markup": markup} if markup else {}))
+    """Отправляет сообщение и возвращает его message_id."""
+    res = tg("sendMessage", chat_id=chat_id, text=text, parse_mode="HTML",
+             **({"reply_markup": markup} if markup else {}))
+    return (res or {}).get("message_id")
 
 
 def edit(chat_id: int, message_id: int, text: str, markup=None):
     tg("editMessageText", chat_id=chat_id, message_id=message_id, text=text, parse_mode="HTML",
        reply_markup=markup or {"inline_keyboard": []})
+
+
+def delete(chat_id: int, message_id: int):
+    tg("deleteMessage", chat_id=chat_id, message_id=message_id)
 
 
 def answer_cb(cb_id: str, text: str = "", alert: bool = False):
@@ -91,14 +98,13 @@ def create_user(telegram_id: int, username: str):
     return r.json()[0]
 
 
-def count_cards(telegram_id: int) -> int:
-    r = requests.head(f"{DB}/user_cards", headers={**DB_HEADERS, "Prefer": "count=exact"},
-                      params={"telegram_id": f"eq.{telegram_id}"}, timeout=20)
-    r.raise_for_status()
-    return int(r.headers.get("Content-Range", "*/0").split("/")[-1] or 0)
+def card_stats(telegram_id: int) -> dict:
+    """uniq — разных карточек, cards — всего карточек с дубликатами."""
+    rows = db_get("leaderboard", select="uniq,cards", telegram_id=f"eq.{telegram_id}")
+    return rows[0] if rows else {"uniq": 0, "cards": 0}
 
 
-# ---------- Тексты и меню ----------
+# ---------- Меню ----------
 
 def plural(n: int, one: str, few: str, many: str) -> str:
     if n % 10 == 1 and n % 100 != 11:
@@ -108,56 +114,55 @@ def plural(n: int, one: str, few: str, many: str) -> str:
     return many
 
 
-def packs_word(n: int, free: bool = False) -> str:
-    if free:
-        return f"{n} {plural(n, 'бесплатный пак', 'бесплатных пака', 'бесплатных паков')}"
-    return f"{n} {plural(n, 'пак', 'пака', 'паков')}"
+def menu(user: dict) -> tuple[str, dict]:
+    """Текст и кнопки приветствия."""
+    stats = card_stats(user["telegram_id"])
+    if user["packs_left"] > 0:
+        text = (f"⚽ <b>Card Collector</b>\n\n"
+                f"🎁 Паки: <b>{user['packs_left']}</b>\n"
+                f"⭐ Звёзды: <b>{user['coins']}</b>\n"
+                f"📚 Коллекция: <b>{stats['uniq']}/{TOTAL_CARDS}</b>")
+    else:
+        text = ("🎁 Паки закончились\n\n"
+                "Решай задания и получай ⭐\n"
+                f"{PACK_PRICE} ⭐ = 1 пак\n"
+                f"У тебя: <b>{user['coins']}/{PACK_PRICE}</b> ⭐")
 
-
-def menu_markup(user: dict) -> dict:
-    query = urllib.parse.urlencode({
-        "username": user["username"],
-        "packs": user["packs_left"],
-        "cards": count_cards(user["telegram_id"]),
-    })
+    query = urllib.parse.urlencode({"username": user["username"], "packs": user["packs_left"],
+                                    "cards": stats["cards"]})
     rows = [
         [{"text": "⚽ Открыть Card Collector", "web_app": {"url": f"{WEBAPP_URL}?{query}"}}],
         [{"text": "🏆 Рейтинг игроков", "callback_data": "rating"}],
         [{"text": "🎯 Задания", "callback_data": "quiz"}],
     ]
     if user["coins"] >= PACK_PRICE:
-        rows.append([{"text": f"🛒 Купить пак ({PACK_PRICE} 🪙)", "callback_data": "buy"}])
-    return {"inline_keyboard": rows}
-
-
-def menu_text(user: dict) -> str:
-    text = (f"С возвращением в <b>Card Collector</b> ⚽\n\n"
-            f"Привет, <b>{esc(user['username'])}</b>! "
-            f"У тебя <b>{packs_word(user['packs_left'])}</b> и <b>{user['coins']} 🪙</b>\n")
-    if user["packs_left"] == 0 and user["coins"] < PACK_PRICE:
-        return text + f"Паки закончились — зарабатывай 🪙 в заданиях: {PACK_PRICE} 🪙 = 1 пак."
-    return text + "Открывай и собирай легенд футбола:"
+        rows.append([{"text": f"🛒 Купить пак ({PACK_PRICE} ⭐)", "callback_data": "buy"}])
+    return text, {"inline_keyboard": rows}
 
 
 def registered_text(user: dict) -> str:
+    n = user["packs_left"]
     return (f"Отлично, <b>{esc(user['username'])}</b>!\n\n"
-            f"Тебе подарено <b>{packs_word(user['packs_left'], free=True)}</b> 🎁\n"
+            f"Тебе подарено <b>{n} {plural(n, 'бесплатный пак', 'бесплатных пака', 'бесплатных паков')}</b> 🎁\n"
             "Открывай и собирай легенд футбола:")
 
 
-BACK = {"inline_keyboard": [[{"text": "⬅️ Назад", "callback_data": "menu"}]]}
-MEDALS = {1: "🥇", 2: "🥈", 3: "🥉"}
+def refresh_menu(chat_id: int, menu_id: int, telegram_id: int):
+    user = get_user(telegram_id)
+    if user and menu_id:
+        edit(chat_id, menu_id, *menu(user))
 
+
+# ---------- Рейтинг: по числу уникальных карточек ----------
 
 def rating_text(telegram_id: int) -> str:
-    cols = "telegram_id,username,points,place"
-    top = db_get("leaderboard", select=cols, order="place.asc,cards.desc,username.asc", limit=10)
+    cols = "telegram_id,username,uniq,place"
+    top = db_get("leaderboard", select=cols, order="place.asc", limit=10)
     if not top:
         return "🏆 <b>Рейтинг игроков</b>\n\nПока никого нет."
 
     def line(r):
-        s = f"{MEDALS.get(r['place'], str(r['place']) + '.')} {esc(r['username'])} — {r['points']} " \
-            f"{plural(r['points'], 'очко', 'очка', 'очков')}"
+        s = f"{r['place']}. {esc(r['username'])} — {r['uniq']}/{TOTAL_CARDS}"
         return f"<b>{s}</b>" if r["telegram_id"] == telegram_id else s
 
     lines = [line(r) for r in top]
@@ -165,96 +170,15 @@ def rating_text(telegram_id: int) -> str:
         me = db_get("leaderboard", select=cols, telegram_id=f"eq.{telegram_id}")
         if me:
             lines += ["…", line(me[0])]
-    return ("🏆 <b>Рейтинг игроков</b>\n<i>Очки — сумма рейтингов всех карточек</i>\n\n" + "\n".join(lines))
+    return "🏆 <b>Рейтинг игроков</b>\n<i>Сколько разных карточек собрано</i>\n\n" + "\n".join(lines)
 
 
-# ---------- Задания: вопросы из cards.json ----------
-
-CARDS = json.loads((ROOT / "cards.json").read_text(encoding="utf-8"))
-OUTFIELD = [c for c in CARDS if "PAC" in c["stats"]]
-KEEPERS = [c for c in CARDS if "DIV" in c["stats"]]
-NAME_COUNT = Counter(c["name"] for c in CARDS)
-NATION_RU = {
-    "Argentina": "Аргентина", "Belgium": "Бельгия", "Brazil": "Бразилия", "Bulgaria": "Болгария",
-    "Cameroon": "Камерун", "Canada": "Канада", "Colombia": "Колумбия", "Czech Republic": "Чехия",
-    "Egypt": "Египет", "England": "Англия", "France": "Франция", "Germany": "Германия", "Ghana": "Гана",
-    "Hungary": "Венгрия", "Italy": "Италия", "Ivory Coast": "Кот-д’Ивуар", "Jamaica": "Ямайка",
-    "Japan": "Япония", "Korea Republic": "Южная Корея", "Malawi": "Малави", "Mexico": "Мексика",
-    "Netherlands": "Нидерланды", "Northern Ireland": "Северная Ирландия", "Norway": "Норвегия",
-    "Poland": "Польша", "Portugal": "Португалия", "Scotland": "Шотландия", "Spain": "Испания",
-    "Sweden": "Швеция", "Türkiye": "Турция", "Ukraine": "Украина", "United States": "США",
-}
-NATIONS = sorted(set(c["nation"] for c in CARDS))
+CLOSE = {"inline_keyboard": [[{"text": "✖️ Закрыть", "callback_data": "close"}]]}
 
 
-def label(c: dict) -> str:
-    """Имя карточки; если у игрока несколько версий — с версией, чтобы вопрос был однозначным."""
-    return f"{c['name']} ({c['version']})" if NAME_COUNT[c["name"]] > 1 else c["name"]
-
-
-def q_compare():
-    stat, verb = random.choice([("PAC", "быстрее"), ("SHO", "сильнее в ударе")])
-    while True:
-        a, b = random.sample(OUTFIELD, 2)
-        if a["name"] != b["name"] and a["stats"][stat] != b["stats"][stat]:
-            break
-    win = a if a["stats"][stat] > b["stats"][stat] else b
-    lose = b if win is a else a
-    return {
-        "text": f"Кто {verb}: <b>{esc(label(a))}</b> или <b>{esc(label(b))}</b>?",
-        "options": [label(a), label(b)],
-        "correct": 0 if win is a else 1,
-        "answer": f"{label(win)} ({stat} {win['stats'][stat]} против {lose['stats'][stat]})",
-        "row": True,
-    }
-
-
-def q_nation():
-    c = random.choice(CARDS)
-    wrong = random.sample([n for n in NATIONS if n != c["nation"]], 2)
-    options = [c["nation"]] + wrong
-    random.shuffle(options)
-    return {
-        "text": f"Из какой страны <b>{esc(c['name'])}</b>?",
-        "options": [NATION_RU.get(n, n) for n in options],
-        "correct": options.index(c["nation"]),
-        "answer": NATION_RU.get(c["nation"], c["nation"]),
-        "row": False,
-    }
-
-
-def q_rating():
-    truth = random.random() < 0.5            # поровну правды и лжи
-    c = random.choice([c for c in CARDS if (c["rating"] > 90) == truth])
-    return {
-        "text": f"Правда или ложь: у <b>{esc(label(c))}</b> рейтинг выше 90?",
-        "options": ["✅ Правда", "❌ Ложь"],
-        "correct": 0 if truth else 1,
-        "answer": f"{'правда' if truth else 'ложь'}, рейтинг {c['rating']}",
-        "row": True,
-    }
-
-
-def q_stats():
-    pool = random.choice([OUTFIELD] * 9 + [KEEPERS])
-    c = random.choice(pool)
-    others = list({x["name"]: x for x in pool if x["name"] != c["name"]}.values())
-    options = [c["name"]] + [x["name"] for x in random.sample(others, 2)]
-    random.shuffle(options)
-    items = [f"{k} {v}" for k, v in c["stats"].items()]
-    stats = " · ".join(items[:3]) + "\n" + " · ".join(items[3:])
-    return {
-        "text": f"Угадай игрока по статам:\n\n<code>{stats}</code>\nПозиция: {c['position']}",
-        "options": options,
-        "correct": options.index(c["name"]),
-        "answer": c["name"],
-        "row": False,
-    }
-
-
-def make_question() -> dict:
-    return random.choice([q_compare, q_nation, q_rating, q_stats])()
-
+# ---------- Задания: вопросы из questions.json ----------
+# Задания — отдельное сообщение. В кнопках зашит id сообщения-приветствия (menu_id),
+# чтобы после «Стоп» обновить в нём цифры даже после перезапуска бота.
 
 # Сообщение с заданием, которое сейчас «живое» в каждом чате. Нажал «Стоп» — запись удаляется,
 # и отложенная смена вопроса уже не сработает.
@@ -262,57 +186,79 @@ active: dict[int, int] = {}
 active_lock = threading.Lock()
 
 
-def ask_question(chat_id: int, message_id: int, telegram_id: int):
-    q = make_question()
+def pick_question(seen: list[int]) -> dict:
+    """Случайный ещё не пройденный вопрос; варианты перемешиваются (кроме «Правда/Ложь»)."""
+    seen_set = set(seen or [])
+    pool = [q for q in QUESTIONS if q["id"] not in seen_set] or QUESTIONS
+    q = random.choice(pool)
+    options = list(q["options"])
+    answer = options[q["correct"]]
+    if q["type"] != "tf":
+        random.shuffle(options)
+    return {"n": q["id"], "text": q["q"], "options": options, "correct": options.index(answer),
+            "answer": answer, "row": q["type"] == "tf"}
+
+
+def ask_question(chat_id: int, telegram_id: int, menu_id: int, quiz_id: int | None = None):
+    """Показывает следующий вопрос: новым сообщением (quiz_id=None) или в том же сообщении."""
+    user = get_user(telegram_id)
+    q = pick_question(user.get("quiz_seen"))
     qid = secrets.token_hex(4)
-    res = rpc("quiz_next", p_telegram_id=telegram_id,
-              p_question={"id": qid, "correct": q["correct"], "answer": q["answer"]})
+    res = rpc("quiz_next", p_telegram_id=telegram_id, p_total=len(QUESTIONS),
+              p_question={"id": qid, "n": q["n"], "correct": q["correct"], "answer": q["answer"]})
+    stop = {"text": "⏹ Стоп", "callback_data": f"stop:{menu_id}"}
+
     if not res["ok"]:
-        with active_lock:
-            active.pop(chat_id, None)
-        edit(chat_id, message_id,
-             f"🎯 На сегодня всё: ты ответил на {QUIZ_LIMIT} вопросов.\n"
-             f"Возвращайся завтра! У тебя <b>{res['coins']} 🪙</b>", BACK)
-        return
+        text = (f"🎯 На сегодня всё: ты ответил на {QUIZ_LIMIT} вопросов.\n"
+                f"Возвращайся завтра! У тебя <b>{res['coins']} ⭐</b>")
+        markup = {"inline_keyboard": [[stop]]}
+    else:
+        buttons = [{"text": opt, "callback_data": f"qa:{qid}:{i}:{menu_id}"} for i, opt in enumerate(q["options"])]
+        rows = [buttons] if q["row"] else [[b] for b in buttons]
+        rows.append([stop])
+        text = f"🎯 <b>Вопрос {res['count']}/{QUIZ_LIMIT}</b> · {res['coins']} ⭐\n\n{q['text']}"
+        markup = {"inline_keyboard": rows}
 
-    buttons = [{"text": opt, "callback_data": f"qa:{qid}:{i}"} for i, opt in enumerate(q["options"])]
-    side_by_side = q["row"] and all(len(o) <= 20 for o in q["options"])   # длинные — друг под другом
-    rows = [buttons] if side_by_side else [[b] for b in buttons]
-    rows.append([{"text": "⏹ Стоп", "callback_data": "stop"}])
+    if quiz_id is None:
+        quiz_id = send(chat_id, text, markup)
+    else:
+        edit(chat_id, quiz_id, text, markup)
     with active_lock:
-        active[chat_id] = message_id
-    edit(chat_id, message_id,
-         f"🎯 <b>Вопрос {res['count']}/{QUIZ_LIMIT}</b> · {res['coins']} 🪙\n\n{q['text']}",
-         {"inline_keyboard": rows})
+        if res["ok"] and quiz_id:
+            active[chat_id] = quiz_id
+        else:
+            active.pop(chat_id, None)
 
 
-def next_question_later(chat_id: int, message_id: int, telegram_id: int, delay: float):
+def next_question_later(chat_id: int, quiz_id: int, telegram_id: int, menu_id: int, delay: float):
     def run():
         with active_lock:
-            if active.get(chat_id) != message_id:
+            if active.get(chat_id) != quiz_id:
                 return                       # пока ждали, нажали «Стоп»
         try:
-            ask_question(chat_id, message_id, telegram_id)
+            ask_question(chat_id, telegram_id, menu_id, quiz_id)
         except Exception as e:               # noqa: BLE001 — поток не должен падать молча
             print(f"Ошибка задания: {e}")
     threading.Timer(delay, run).start()
 
 
-def handle_answer(cb: dict, chat_id: int, message_id: int, telegram_id: int, data: str):
-    _, qid, choice = data.split(":")
-    res = rpc("quiz_answer", p_telegram_id=telegram_id, p_qid=qid, p_choice=int(choice))
+def handle_answer(cb: dict, chat_id: int, quiz_id: int, telegram_id: int, data: str):
+    parts = data.split(":")
+    qid, choice = parts[1], int(parts[2])
+    menu_id = int(parts[3]) if len(parts) > 3 else 0
+    res = rpc("quiz_answer", p_telegram_id=telegram_id, p_qid=qid, p_choice=choice)
     if res.get("stale"):
         answer_cb(cb["id"], "Этот вопрос уже неактуален")
         return
     answer_cb(cb["id"])
     with active_lock:
-        active[chat_id] = message_id
+        active[chat_id] = quiz_id
     if res["correct"]:
-        edit(chat_id, message_id, f"✅ Верно! +1 🪙\n\nУ тебя <b>{res['coins']} 🪙</b>")
-        next_question_later(chat_id, message_id, telegram_id, 1.0)
+        edit(chat_id, quiz_id, f"✅ Верно! +1 ⭐\n\nУ тебя <b>{res['coins']} ⭐</b>")
+        next_question_later(chat_id, quiz_id, telegram_id, menu_id, 1.0)
     else:
-        edit(chat_id, message_id, f"❌ Неверно, правильно: <b>{esc(res['answer'])}</b>")
-        next_question_later(chat_id, message_id, telegram_id, 1.5)
+        edit(chat_id, quiz_id, f"❌ Неверно, правильно: <b>{esc(res['answer'])}</b>")
+        next_question_later(chat_id, quiz_id, telegram_id, menu_id, 1.5)
 
 
 # ---------- Обработка апдейтов ----------
@@ -324,7 +270,7 @@ def handle_message(msg: dict):
 
     user = get_user(telegram_id)
     if user:
-        send(chat_id, menu_text(user), menu_markup(user))
+        send(chat_id, *menu(user))
         return
 
     # Пользователя нет: /start или любое сообщение не похожее на юзернейм — просим ввести.
@@ -337,7 +283,7 @@ def handle_message(msg: dict):
 
     user = create_user(telegram_id, text)
     print(f"Новый пользователь: {telegram_id} → {text}")
-    send(chat_id, registered_text(user), menu_markup(user))
+    send(chat_id, registered_text(user), menu(user)[1])
 
 
 def handle_callback(cb: dict):
@@ -350,6 +296,16 @@ def handle_callback(cb: dict):
 
     if data.startswith("qa:"):
         return handle_answer(cb, chat_id, message_id, telegram_id, data)
+    if data == "close":                                  # закрыть рейтинг
+        answer_cb(cb["id"])
+        return delete(chat_id, message_id)
+    if data.startswith("stop:"):                         # закрыть задания и обновить приветствие
+        with active_lock:
+            if active.get(chat_id) == message_id:
+                active.pop(chat_id)
+        answer_cb(cb["id"])
+        delete(chat_id, message_id)
+        return refresh_menu(chat_id, int(data.split(":")[1]), telegram_id)
 
     user = get_user(telegram_id)
     if not user:
@@ -357,24 +313,19 @@ def handle_callback(cb: dict):
 
     if data == "rating":
         answer_cb(cb["id"])
-        edit(chat_id, message_id, rating_text(telegram_id), BACK)
+        send(chat_id, rating_text(telegram_id), CLOSE)
     elif data == "quiz":
         answer_cb(cb["id"])
-        ask_question(chat_id, message_id, telegram_id)
-    elif data in ("menu", "stop"):
-        with active_lock:
-            active.pop(chat_id, None)
-        answer_cb(cb["id"])
-        edit(chat_id, message_id, menu_text(user), menu_markup(user))
+        ask_question(chat_id, telegram_id, menu_id=message_id)
     elif data == "buy":
         res = rpc("buy_pack", p_telegram_id=telegram_id)
         if not res["ok"]:
-            return answer_cb(cb["id"], f"Нужно {PACK_PRICE} 🪙 — отвечай на задания", alert=True)
+            return answer_cb(cb["id"], f"Нужно {PACK_PRICE} ⭐ — решай задания", alert=True)
         answer_cb(cb["id"], f"🛒 Пак куплен! Паков: {res['packs_left']}")
-        user = {**user, "packs_left": res["packs_left"], "coins": res["coins"]}
-        edit(chat_id, message_id, menu_text(user), menu_markup(user))
-    else:
+        edit(chat_id, message_id, *menu({**user, "packs_left": res["packs_left"], "coins": res["coins"]}))
+    else:                                                # кнопки из старых версий бота
         answer_cb(cb["id"])
+        edit(chat_id, message_id, *menu(user))
 
 
 def main():
@@ -399,11 +350,10 @@ def main():
                     handle_message(msg)
             except (requests.RequestException, RuntimeError) as e:
                 print(f"Ошибка базы: {e}")
-                chat = (cb or {}).get("message", msg or {}).get("chat", {}).get("id")
                 if cb:
                     answer_cb(cb["id"], "Не получилось связаться с базой, попробуй ещё раз", alert=True)
-                elif chat:
-                    send(chat, "Не получилось связаться с базой, попробуй ещё раз через минуту.")
+                elif msg:
+                    send(msg["chat"]["id"], "Не получилось связаться с базой, попробуй ещё раз через минуту.")
 
 
 if __name__ == "__main__":

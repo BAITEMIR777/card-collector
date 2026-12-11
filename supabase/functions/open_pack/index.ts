@@ -51,7 +51,7 @@ async function sendPackMessage(chatId: number, cards: Card[]) {
   const best = cards.reduce((a, b) =>
     b.rating > a.rating || (b.rating === a.rating && (CAT_WEIGHT[b.category] || 0) >= (CAT_WEIGHT[a.category] || 0)) ? b : a
   );
-  const text = `🎁 Пак открыт! Лучшая: <b>${esc(best.name)}</b> ${best.rating} ⭐`;
+  const text = `🎁 Пак открыт! Лучшая: <b>${esc(best.name)}</b> ${best.rating} 🔥`;
   const resp = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
