@@ -1,5 +1,6 @@
 """Telegram-бот Card Collector: регистрация по юзернейму и кнопка мини-приложения."""
 
+import html
 import os
 import re
 import time
@@ -38,7 +39,7 @@ def tg(method: str, **params):
 
 
 def send(chat_id: int, text: str, **extra):
-    tg("sendMessage", chat_id=chat_id, text=text, **extra)
+    tg("sendMessage", chat_id=chat_id, text=text, parse_mode="HTML", **extra)
 
 
 # ---------- Supabase ----------
@@ -58,28 +59,55 @@ def create_user(telegram_id: int, username: str):
     return r.json()[0]
 
 
+def count_cards(telegram_id: int) -> int:
+    r = requests.head(f"{DB}/user_cards", headers={**DB_HEADERS, "Prefer": "count=exact"},
+                      params={"telegram_id": f"eq.{telegram_id}"}, timeout=20)
+    r.raise_for_status()
+    return int(r.headers.get("Content-Range", "*/0").split("/")[-1] or 0)
+
+
 # ---------- Сообщения ----------
 
 def packs_phrase(n: int) -> str:
-    if n <= 0:
-        return "Бесплатные паки закончились"
     if n % 10 == 1 and n % 100 != 11:
-        word = "бесплатный пак"
-    elif 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
-        word = "бесплатных пака"
-    else:
-        word = "бесплатных паков"
-    return f"У тебя {n} {word}"
+        return f"{n} бесплатный пак"
+    if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
+        return f"{n} бесплатных пака"
+    return f"{n} бесплатных паков"
 
 
-def send_welcome(chat_id: int, user: dict):
-    query = urllib.parse.urlencode({"username": user["username"], "packs": user["packs_left"]})
+def app_button(user: dict) -> dict:
+    query = urllib.parse.urlencode({
+        "username": user["username"],
+        "packs": user["packs_left"],
+        "cards": count_cards(user["telegram_id"]),
+    })
+    return {"inline_keyboard": [[
+        {"text": "⚽ Открыть Card Collector", "web_app": {"url": f"{WEBAPP_URL}?{query}"}}
+    ]]}
+
+
+def send_registered(chat_id: int, user: dict):
+    """Сразу после ввода ника."""
     send(
         chat_id,
-        f"Добро пожаловать! {packs_phrase(user['packs_left'])}",
-        reply_markup={"inline_keyboard": [[
-            {"text": "⚽ Открыть паки", "web_app": {"url": f"{WEBAPP_URL}?{query}"}}
-        ]]},
+        f"Отлично, <b>{html.escape(user['username'])}</b>!\n\n"
+        f"Тебе подарено <b>{packs_phrase(user['packs_left'])}</b> 🎁\n"
+        "Открывай и собирай легенд футбола:",
+        reply_markup=app_button(user),
+    )
+
+
+def send_welcome_back(chat_id: int, user: dict):
+    """Пользователь уже зарегистрирован."""
+    n = user["packs_left"]
+    packs = f"У тебя <b>{packs_phrase(n)}</b> 🎁" if n > 0 else "Бесплатные паки закончились"
+    send(
+        chat_id,
+        f"С возвращением в <b>Card Collector</b> ⚽\n\n"
+        f"Привет, <b>{html.escape(user['username'])}</b>! {packs}\n"
+        "Открывай и собирай легенд футбола:",
+        reply_markup=app_button(user),
     )
 
 
@@ -90,20 +118,20 @@ def handle_message(msg: dict):
 
     user = get_user(telegram_id)
     if user:
-        send_welcome(chat_id, user)
+        send_welcome_back(chat_id, user)
         return
 
     # Пользователя нет: /start или любое сообщение не похожее на юзернейм — просим ввести.
     if not text or text.startswith("/"):
-        send(chat_id, "Привет! Придумай юзернейм для игры и напиши его в ответ.")
+        send(chat_id, "Добро пожаловать в <b>Card Collector</b> ⚽\n\nКак тебя называть в игре? Напиши свой ник.")
         return
     if not USERNAME_RE.match(text):
-        send(chat_id, "Юзернейм — от 2 до 20 символов: буквы, цифры, пробел, точка, _ или -. Попробуй ещё раз.")
+        send(chat_id, "Ник — от 2 до 20 символов: буквы, цифры, пробел, точка, _ или -. Попробуй ещё раз.")
         return
 
     user = create_user(telegram_id, text)
     print(f"Новый пользователь: {telegram_id} → {text}")
-    send_welcome(chat_id, user)
+    send_registered(chat_id, user)
 
 
 def main():

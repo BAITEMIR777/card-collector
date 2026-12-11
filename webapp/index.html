@@ -33,195 +33,218 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Разметка поля на фоне: центральный круг и средняя линия */
-  .pitch { position: fixed; inset: 0; pointer-events: none; opacity: .5; }
-  .pitch::before {
-    content: ""; position: absolute; left: 50%; top: 58%; width: 120vw; max-width: 640px; aspect-ratio: 1;
-    transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid var(--line);
-  }
-  .pitch::after { content: ""; position: absolute; left: 0; right: 0; top: 58%; height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+  .app { position: relative; height: var(--tg-viewport-stable-height, 100vh); max-width: 520px; margin: 0 auto; overflow: hidden; }
 
-  .app {
-    position: relative; height: var(--tg-viewport-stable-height, 100vh); max-width: 520px; margin: 0 auto;
-    display: flex; flex-direction: column; align-items: center; text-align: center;
-    padding: calc(28px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+  .screen {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    padding: calc(28px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
     overflow-y: auto;
   }
 
-  .brand { font-size: 12px; letter-spacing: .5em; text-transform: uppercase; color: var(--gold); padding-left: .5em; }
-  .divider { display: flex; align-items: center; gap: 10px; margin: 14px 0 22px; color: var(--gold); font-size: 14px; }
+  /* ---------- Home ---------- */
+  .hero { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: 6vh; }
+  .emblem { position: relative; width: 132px; height: 132px; display: grid; place-items: center; }
+  .emblem::before, .emblem::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    border: 1px solid var(--gold);
+  }
+  .emblem::after { inset: 10px; border-color: var(--line); }
+  .emblem .glow { position: absolute; inset: -20px; border-radius: 50%; background: radial-gradient(circle, rgba(212, 175, 106, .28), transparent 65%); animation: pulse 4s ease-in-out infinite; }
+  .emblem svg { position: relative; width: 62px; height: 62px; animation: kick 3.2s var(--ease) infinite; }
+  @keyframes pulse { 50% { opacity: .5; transform: scale(.92); } }
+  @keyframes kick { 0%, 62% { transform: rotate(0); } 82% { transform: rotate(200deg); } 100% { transform: rotate(180deg); } }
+
+  .brand { margin-top: 22px; font-size: 12px; letter-spacing: .5em; text-transform: uppercase; color: var(--gold); padding-left: .5em; }
+  .est { margin-top: 6px; font-size: 11px; letter-spacing: .3em; color: var(--hint); }
+  .divider { display: flex; align-items: center; gap: 10px; margin: 26px 0 22px; color: var(--gold); }
   .divider span { width: 46px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
   .divider span:last-child { transform: scaleX(-1); }
+  h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
+  .lead { margin: 12px auto 0; max-width: 300px; color: var(--hint); font-size: 15px; line-height: 1.5; }
 
-  /* ---------- Приветствие: каждая буква в золотом кружочке ---------- */
-  .greet { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; --size: 40px; }
-  .word { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 4px; max-width: 100%; }
-  .ball {
-    width: var(--size); height: var(--size); border-radius: 50%;
-    display: grid; place-items: center;
-    font-size: calc(var(--size) * .5); font-weight: 800; line-height: 1; color: #17130b;
-    background: radial-gradient(circle at 32% 28%, var(--gold-hi), var(--gold) 50%, var(--gold-lo));
-    box-shadow: 0 6px 16px -6px rgba(212, 175, 106, .6), inset 0 -3px 6px rgba(0, 0, 0, .25), inset 0 2px 3px rgba(255, 255, 255, .5);
-    opacity: 0; transform: translateY(-30px) scale(.6);
-    animation: drop .6s var(--ease) forwards;
+  /* Юзернейм: каждая буква в тонком золотом кольце, как Ⓑ. Одна строка. */
+  .name { white-space: nowrap; letter-spacing: 0; }
+  .circ {
+    /* inline-block + overflow:hidden → базовая линия = нижний край кольца,
+       значит vertical-align точно ставит кольцо относительно строки: от -0.1em до высоты прописных. */
+    display: inline-block; overflow: hidden; vertical-align: -.1em;
+    width: .86em; height: .86em; margin: 0 .03em; border-radius: 50%;
+    border: max(1.5px, .04em) solid var(--gold);
+    color: var(--gold);
   }
-  @keyframes drop { 60% { transform: translateY(4px) scale(1.05); opacity: 1; } to { transform: none; opacity: 1; } }
-
-  /* ---------- Счётчик паков ---------- */
-  .packs {
-    margin-top: 26px; display: inline-flex; align-items: center; gap: 10px;
-    padding: 10px 18px; border-radius: 999px; background: var(--card); border: 1px solid var(--line);
-    font-size: 15px; color: var(--hint); backdrop-filter: blur(8px);
+  .circ i { display: flex; height: 100%; align-items: center; justify-content: center; font-style: normal; }
+  .circ b {
+    display: block; font-weight: 600; font-size: .5em; line-height: 1;
+    /* Обрезаем глифу до высоты прописных (или строчных), чтобы центр был по букве, а не по строке. */
+    text-box: trim-both cap alphabetic;
   }
-  .packs b { font-size: 22px; color: var(--gold); font-weight: 700; }
+  .circ.lo b { text-box: trim-both ex alphabetic; }
+  .circ.sp { border-color: transparent; width: .3em; }
 
-  /* ---------- Запечатанный пак ---------- */
-  .stage { flex: 1; display: grid; place-items: center; width: 100%; min-height: 300px; padding: 20px 0 8px; }
-  .pack-wrap { position: relative; animation: float 4s ease-in-out infinite; }
-  .pack-wrap::before {
-    content: ""; position: absolute; inset: -40px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(212, 175, 106, .32), transparent 65%);
-    animation: pulse 4s ease-in-out infinite;
+  .features { display: flex; justify-content: center; gap: 22px; margin-top: 28px; }
+  .feature { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: var(--hint); letter-spacing: .05em; }
+  .feature b { color: var(--gold); font-size: 18px; font-weight: 600; }
+
+  .spacer { flex: 1; min-height: 24px; }
+  .actions { display: flex; flex-direction: column; gap: 12px; }
+
+  button { font: inherit; border: 0; cursor: pointer; }
+  .btn {
+    height: 56px; border-radius: 16px; font-size: 16px; font-weight: 600; letter-spacing: .01em;
+    transition: transform .18s var(--ease), box-shadow .18s, background .2s;
   }
-  .pack { position: relative; display: block; width: min(56vw, 230px); height: auto; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .55)); }
-  .pack-wrap.empty { opacity: .35; filter: grayscale(.8); animation: none; }
-  .pack-wrap.empty::before { display: none; }
-  @keyframes float { 50% { transform: translateY(-10px) rotate(-1.5deg); } }
-  @keyframes pulse { 50% { opacity: .5; transform: scale(.9); } }
-  .shine { animation: sweep 4.5s ease-in-out infinite 1s; }
-  @keyframes sweep { 0%, 55% { transform: translateX(-260px); } 100% { transform: translateX(260px); } }
+  .btn:active { transform: scale(.97); }
+  .btn-gold {
+    color: #17130b;
+    background: linear-gradient(135deg, var(--gold-hi), var(--gold) 45%, var(--gold-lo));
+    box-shadow: 0 10px 30px -8px rgba(212, 175, 106, .55), inset 0 1px 0 rgba(255, 255, 255, .35);
+    position: relative; overflow: hidden;
+  }
+  .btn-gold::after {
+    content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+    animation: shine 4.5s ease-in-out infinite 1s;
+  }
+  @keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+  .btn-ghost { color: var(--gold); background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(8px); }
 
-  .note { margin-top: 6px; font-size: 13px; color: var(--hint); }
-
-  .in { opacity: 0; transform: translateY(16px); animation: rise .8s var(--ease) forwards; }
   @keyframes rise { to { opacity: 1; transform: none; } }
-  .d1 { animation-delay: .5s; } .d2 { animation-delay: .7s; } .d3 { animation-delay: .9s; }
 
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } .in, .ball { opacity: 1; transform: none; } }
+  /* entrance */
+  .in { opacity: 0; transform: translateY(16px); animation: rise .8s var(--ease) forwards; }
+  .d1 { animation-delay: .08s; } .d2 { animation-delay: .16s; } .d3 { animation-delay: .24s; } .d4 { animation-delay: .32s; } .d5 { animation-delay: .44s; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
+    padding: 12px 18px; border-radius: 14px; background: rgba(30, 27, 22, .95); border: 1px solid var(--line);
+    color: var(--tx); font-size: 14px; opacity: 0; pointer-events: none; transition: .35s var(--ease); white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .in { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
-<div class="pitch"></div>
-
-<main class="app">
-  <div class="brand">Card Collector</div>
-  <div class="divider"><span></span>⚽<span></span></div>
-
-  <h1 class="greet" id="greet" aria-label="Привет!"></h1>
-
-  <div class="packs in d1" id="packs"></div>
-
-  <div class="stage in d2">
-    <div class="pack-wrap" id="pack-wrap">
-      <!-- Запечатанный пак (оригинальный рисунок) -->
-      <svg class="pack" viewBox="0 0 200 300" role="img" aria-label="Запечатанный пак">
-        <defs>
-          <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#f6dfa8"/><stop offset=".35" stop-color="#d4af6a"/>
-            <stop offset=".6" stop-color="#b8904a"/><stop offset="1" stop-color="#7d5f2b"/>
-          </linearGradient>
-          <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#26221c"/><stop offset="1" stop-color="#14120f"/>
-          </linearGradient>
-          <linearGradient id="glare" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-          </linearGradient>
-          <clipPath id="body"><path d="M14 22h172v256H14z"/></clipPath>
-        </defs>
-
-        <!-- зубчатые запайки сверху и снизу -->
-        <path d="M14 22V8L21.2 14L28.3 8L35.5 14L42.7 8L49.8 14L57.0 8L64.2 14L71.3 8L78.5 14L85.7 8L92.8 14L100.0 8L107.2 14L114.3 8L121.5 14L128.7 8L135.8 14L143.0 8L150.2 14L157.3 8L164.5 14L171.7 8L178.8 14L186.0 8V22Z" fill="url(#foil)"/>
-        <path d="M14 278V292L21.2 286L28.3 292L35.5 286L42.7 292L49.8 286L57.0 292L64.2 286L71.3 292L78.5 286L85.7 292L92.8 286L100.0 292L107.2 286L114.3 292L121.5 286L128.7 292L135.8 286L143.0 292L150.2 286L157.3 292L164.5 286L171.7 292L178.8 286L186.0 292V278Z" fill="url(#foil)"/>
-
-        <g clip-path="url(#body)">
-          <rect x="14" y="22" width="172" height="256" fill="url(#foil)"/>
-          <!-- тёмная вставка с разметкой поля -->
-          <rect x="26" y="44" width="148" height="212" rx="10" fill="url(#dark)" stroke="#f0d49a" stroke-opacity=".5"/>
-          <g fill="none" stroke="#d4af6a" stroke-opacity=".28" stroke-width="1.2">
-            <circle cx="100" cy="150" r="34"/><path d="M26 150h148"/>
-            <path d="M70 44v22h60V44M70 256v-22h60v22"/>
+<div class="app">
+  <section class="screen" id="home">
+    <div class="hero">
+      <div class="emblem in">
+        <div class="glow"></div>
+        <!-- футбольный мяч -->
+        <svg viewBox="0 0 48 48">
+          <defs>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f0d49a"/><stop offset=".5" stop-color="#d4af6a"/><stop offset="1" stop-color="#a8823f"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="24" cy="24" r="20"/>
+            <path d="M24 16.5 31.1 21.7 28.4 30.1H19.6L16.9 21.7Z"/>
+            <path d="M24 16.5V6.5M31.1 21.7 40.6 18.6M28.4 30.1 34.3 38.2M19.6 30.1 13.7 38.2M16.9 21.7 7.4 18.6"/>
           </g>
-          <!-- мяч -->
-          <g transform="translate(100 140)">
-            <circle r="30" fill="url(#foil)"/>
-            <path d="M0-11 10.5-3.4 6.5 8.9h-13L-10.5-3.4Z" fill="#17130b"/>
-            <g stroke="#17130b" stroke-width="2.2" stroke-linecap="round">
-              <path d="M0-11V-24M10.5-3.4 22.8-7.4M6.5 8.9l7.6 10.5M-6.5 8.9l-7.6 10.5M-10.5-3.4-22.8-7.4"/>
-            </g>
-            <circle r="30" fill="none" stroke="#17130b" stroke-opacity=".35" stroke-width="1.5"/>
-          </g>
-          <text x="100" y="206" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-size="15" font-weight="800" letter-spacing="3" fill="#f0d49a">GOLD PACK</text>
-          <text x="100" y="226" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-size="9" letter-spacing="2.5" fill="#948c7e">CARD COLLECTOR</text>
-          <!-- блик по фольге -->
-          <rect class="shine" x="-40" y="0" width="70" height="300" fill="url(#glare)" transform="skewX(-18)" opacity=".7"/>
-        </g>
-      </svg>
+        </svg>
+      </div>
+      <div class="brand in d1">Card Collector</div>
+      <div class="est in d1">FOOTBALL · LEGENDS</div>
+      <div class="divider in d2"><span></span>✦<span></span></div>
+      <h1 class="in d2" id="greet">Привет, <span class="name" id="name"></span>!</h1>
+      <p class="lead in d3">Собирай карточки легенд футбола</p>
+      <div class="features in d4">
+        <div class="feature"><b id="f-packs">0</b><span id="f-packs-label">паков</span></div>
+        <div class="feature"><b id="f-cards">0</b>в коллекции</div>
+        <div class="feature"><b>200</b>всего карт</div>
+      </div>
     </div>
-  </div>
+    <div class="spacer"></div>
+    <div class="actions in d5">
+      <button class="btn btn-gold" id="open-pack">Открыть пак</button>
+      <button class="btn btn-ghost" id="collection">Моя коллекция</button>
+    </div>
+  </section>
+</div>
 
-  <p class="note in d3" id="note">Открытие паков скоро появится</p>
-</main>
+<div class="toast" id="toast"></div>
 
 <script>
+  // В обычном браузере telegram-web-app.js тоже создаёт Telegram.WebApp, но без initData.
   const tg = window.Telegram && window.Telegram.WebApp;
   const inTelegram = !!(tg && tg.initData);
   const params = new URLSearchParams(location.search);
+  const $ = (id) => document.getElementById(id);
 
-  const username = (params.get('username') || '').trim().slice(0, 20) || 'игрок';
+  const haptic = {
+    tap: (s = 'light') => inTelegram && tg.HapticFeedback.impactOccurred(s),
+  };
+
+  // ---------- Данные из ссылки бота ----------
+  const username = (params.get('username') || '').trim().slice(0, 20) || 'Игрок';
   const packs = Math.max(0, parseInt(params.get('packs'), 10) || 0);
+  const cards = Math.max(0, parseInt(params.get('cards'), 10) || 0);
 
-  // Приветствие: каждое слово — группа, каждая буква — свой кружочек.
-  // Array.from делит строку по символам Юникода, поэтому работают и русские буквы, и эмодзи.
-  const greet = document.getElementById('greet');
-  const text = `Привет, ${username}!`;
-  greet.setAttribute('aria-label', text);
-  // Размер кружков подбираем под длину, чтобы длинный юзернейм помещался.
-  // Если слово всё равно не влезает, оно переносится на следующую строку (не меньше 30px).
-  const longest = Math.max(...text.split(/\s+/).map((w) => Array.from(w).length));
-  const width = Math.min(window.innerWidth, 520) - 40;
-  greet.style.setProperty('--size', Math.max(30, Math.min(44, Math.floor((width + 4) / longest) - 4)) + 'px');
-
-  let i = 0;
-  text.split(/\s+/).filter(Boolean).forEach((word) => {
-    const w = document.createElement('span');
-    w.className = 'word';
-    w.setAttribute('aria-hidden', 'true');
-    Array.from(word).forEach((ch) => {
-      const b = document.createElement('span');
-      b.className = 'ball';
-      b.textContent = ch;   // textContent — юзернейм не интерпретируется как HTML
-      b.style.animationDelay = (i++ * 0.045) + 's';
-      w.append(b);
-    });
-    greet.append(w);
+  // ---------- Юзернейм в кольцах ----------
+  // Array.from делит по символам Юникода — русские буквы и эмодзи не ломаются.
+  const nameEl = $('name');
+  nameEl.setAttribute('aria-label', username);
+  Array.from(username).forEach((ch) => {
+    const c = document.createElement('span');
+    c.className = 'circ';
+    c.setAttribute('aria-hidden', 'true');
+    if (ch === ' ') { c.classList.add('sp'); nameEl.append(c); return; }
+    // Строчная без выносных элементов центрируется по высоте строчных, остальные — по прописным.
+    if (ch !== ch.toUpperCase() && !/[bdfhklбдф]/.test(ch)) c.classList.add('lo');
+    const i = document.createElement('i');
+    const b = document.createElement('b');
+    b.textContent = ch;   // textContent — юзернейм не интерпретируется как HTML
+    i.append(b);
+    c.append(i);
+    nameEl.append(c);
   });
 
-  // Счётчик паков
-  function plural(n) {
+  // Всё в одну строку: если не влезает — уменьшаем заголовок.
+  function fitGreeting() {
+    const h1 = $('greet');
+    h1.style.whiteSpace = 'nowrap';
+    let size = 34;
+    h1.style.fontSize = size + 'px';
+    const max = h1.parentElement.clientWidth;
+    while (h1.scrollWidth > max && size > 16) h1.style.fontSize = (--size) + 'px';
+  }
+
+  // ---------- Цифры ----------
+  function plural(n, one, few, many) {
     const a = n % 10, b = n % 100;
-    if (a === 1 && b !== 11) return 'пак';
-    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return 'пака';
-    return 'паков';
+    if (a === 1 && b !== 11) return one;
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+    return many;
   }
-  const packsEl = document.getElementById('packs');
-  if (packs > 0) {
-    packsEl.innerHTML = 'Осталось <b></b> <span></span>';
-    packsEl.querySelector('b').textContent = packs;
-    packsEl.querySelector('span').textContent = plural(packs);
-  } else {
-    packsEl.textContent = 'Паков не осталось';
-    document.getElementById('pack-wrap').classList.add('empty');
-    document.getElementById('note').textContent = 'Новые паки появятся позже';
+  $('f-packs').textContent = packs;
+  $('f-packs-label').textContent = plural(packs, 'пак', 'пака', 'паков');
+  $('f-cards').textContent = cards;
+
+  // ---------- Кнопки ----------
+  let toastTimer;
+  function toast(text) {
+    const t = $('toast');
+    t.textContent = text;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
   }
+  $('open-pack').addEventListener('click', () => { haptic.tap('medium'); toast('⚽ Скоро появится'); });
+  $('collection').addEventListener('click', () => { haptic.tap(); toast('⚽ Скоро появится'); });
 
   if (tg) {
     tg.ready();
     tg.expand();
     if (inTelegram) {
       try { tg.setHeaderColor('#1a1815'); tg.setBackgroundColor('#0f0e0c'); } catch (e) {}
-      setTimeout(() => tg.HapticFeedback.impactOccurred('light'), 400);
     }
   }
+
+  fitGreeting();
+  window.addEventListener('resize', fitGreeting);
+  if (document.fonts) document.fonts.ready.then(fitGreeting);
 </script>
 </body>
 </html>
