@@ -1,0 +1,4002 @@
+[
+  {
+    "id": 1,
+    "name": "Camille Abily",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "France",
+    "stats": {
+      "PAC": 82,
+      "SHO": 89,
+      "PAS": 90,
+      "DRI": 89,
+      "DEF": 80,
+      "PHY": 78
+    },
+    "image": "fifa_cards/Abily.png",
+    "futgg_url": "https://www.fut.gg/players/227324-camille-abily/27-227324/"
+  },
+  {
+    "id": 2,
+    "name": "Sergio Agüero",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Argentina",
+    "stats": {
+      "PAC": 88,
+      "SHO": 90,
+      "PAS": 78,
+      "DRI": 89,
+      "DEF": 33,
+      "PHY": 74
+    },
+    "image": "fifa_cards/Agüero (89 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/153079-sergio-aguero/27-153079/"
+  },
+  {
+    "id": 3,
+    "name": "Sergio Agüero",
+    "rating": 90,
+    "version": "Champion International Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Argentina",
+    "stats": {
+      "PAC": 90,
+      "SHO": 89,
+      "PAS": 80,
+      "DRI": 88,
+      "DEF": 34,
+      "PHY": 78
+    },
+    "image": "fifa_cards/Agüero.png",
+    "futgg_url": "https://www.fut.gg/players/153079-sergio-aguero/27-67261943/"
+  },
+  {
+    "id": 4,
+    "name": "Aitana Bonmatí",
+    "rating": 90,
+    "version": "UEFA Women's Champions League RTTK",
+    "category": "особые",
+    "position": "CM",
+    "club": "FC Barcelona",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 83,
+      "SHO": 85,
+      "PAS": 87,
+      "DRI": 91,
+      "DEF": 80,
+      "PHY": 72
+    },
+    "image": "fifa_cards/Aitana Bonmatí (90 UEFA Women's Champions League RTTK).png",
+    "futgg_url": "https://www.fut.gg/players/241667-aitana-bonmati/27-50573315/"
+  },
+  {
+    "id": 5,
+    "name": "Aitana Bonmatí",
+    "rating": 90,
+    "version": "Rare",
+    "category": "золото",
+    "position": "CM",
+    "club": "FC Barcelona",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 80,
+      "SHO": 85,
+      "PAS": 86,
+      "DRI": 88,
+      "DEF": 75,
+      "PHY": 72
+    },
+    "image": "fifa_cards/Aitana Bonmatí.png",
+    "futgg_url": "https://www.fut.gg/players/241667-aitana-bonmati/27-241667/"
+  },
+  {
+    "id": 6,
+    "name": "Alexia Putellas",
+    "rating": 91,
+    "version": "Rare",
+    "category": "золото",
+    "position": "CM",
+    "club": "London City",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 80,
+      "SHO": 90,
+      "PAS": 91,
+      "DRI": 92,
+      "DEF": 72,
+      "PHY": 75
+    },
+    "image": "fifa_cards/Alexia Putellas.png",
+    "futgg_url": "https://www.fut.gg/players/227203-alexia-putellas/27-227203/"
+  },
+  {
+    "id": 7,
+    "name": "Nadine Angerer",
+    "rating": 92,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "GK",
+    "club": "ICON",
+    "nation": "Germany",
+    "stats": {
+      "DIV": 92,
+      "HAN": 88,
+      "KIC": 79,
+      "REF": 94,
+      "SPD": 59,
+      "POS": 92
+    },
+    "image": "fifa_cards/Angerer.png",
+    "futgg_url": "https://www.fut.gg/players/226293-nadine-angerer/27-226293/"
+  },
+  {
+    "id": 8,
+    "name": "Roberto Baggio",
+    "rating": 91,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "Italy",
+    "stats": {
+      "PAC": 85,
+      "SHO": 86,
+      "PAS": 90,
+      "DRI": 91,
+      "DEF": 38,
+      "PHY": 65
+    },
+    "image": "fifa_cards/Baggio (91 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/1114-roberto-baggio/27-1114/"
+  },
+  {
+    "id": 9,
+    "name": "Roberto Baggio",
+    "rating": 92,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "Italy",
+    "stats": {
+      "PAC": 86,
+      "SHO": 88,
+      "PAS": 91,
+      "DRI": 92,
+      "DEF": 40,
+      "PHY": 67
+    },
+    "image": "fifa_cards/Baggio.png",
+    "futgg_url": "https://www.fut.gg/players/1114-roberto-baggio/27-83887194/"
+  },
+  {
+    "id": 10,
+    "name": "Franco Baresi",
+    "rating": 91,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CB",
+    "club": "ICON",
+    "nation": "Italy",
+    "stats": {
+      "PAC": 75,
+      "SHO": 48,
+      "PAS": 75,
+      "DRI": 74,
+      "DEF": 94,
+      "PHY": 83
+    },
+    "image": "fifa_cards/Baresi.png",
+    "futgg_url": "https://www.fut.gg/players/166906-franco-baresi/27-166906/"
+  },
+  {
+    "id": 11,
+    "name": "Gabriel Batistuta",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Argentina",
+    "stats": {
+      "PAC": 86,
+      "SHO": 92,
+      "PAS": 74,
+      "DRI": 82,
+      "DEF": 38,
+      "PHY": 81
+    },
+    "image": "fifa_cards/Batistuta (89 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/221162-gabriel-batistuta/27-221162/"
+  },
+  {
+    "id": 12,
+    "name": "Gabriel Batistuta",
+    "rating": 90,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Argentina",
+    "stats": {
+      "PAC": 87,
+      "SHO": 93,
+      "PAS": 75,
+      "DRI": 83,
+      "DEF": 39,
+      "PHY": 82
+    },
+    "image": "fifa_cards/Batistuta.png",
+    "futgg_url": "https://www.fut.gg/players/221162-gabriel-batistuta/27-67330026/"
+  },
+  {
+    "id": 13,
+    "name": "Franz Beckenbauer",
+    "rating": 93,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CB",
+    "club": "ICON",
+    "nation": "Germany",
+    "stats": {
+      "PAC": 82,
+      "SHO": 73,
+      "PAS": 88,
+      "DRI": 84,
+      "DEF": 93,
+      "PHY": 83
+    },
+    "image": "fifa_cards/Beckenbauer.png",
+    "futgg_url": "https://www.fut.gg/players/168473-franz-beckenbauer/27-168473/"
+  },
+  {
+    "id": 14,
+    "name": "Jude Bellingham",
+    "rating": 90,
+    "version": "Rare",
+    "category": "золото",
+    "position": "CAM",
+    "club": "Real Madrid",
+    "nation": "England",
+    "stats": {
+      "PAC": 79,
+      "SHO": 86,
+      "PAS": 83,
+      "DRI": 88,
+      "DEF": 79,
+      "PHY": 85
+    },
+    "image": "fifa_cards/Bellingham (90 Rare).png",
+    "futgg_url": "https://www.fut.gg/players/252371-jude-bellingham/27-252371/"
+  },
+  {
+    "id": 15,
+    "name": "Jude Bellingham",
+    "rating": 91,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "CAM",
+    "club": "Real Madrid",
+    "nation": "England",
+    "stats": {
+      "PAC": 80,
+      "SHO": 87,
+      "PAS": 85,
+      "DRI": 89,
+      "DEF": 80,
+      "PHY": 86
+    },
+    "image": "fifa_cards/Bellingham (91 Team of the week).png",
+    "futgg_url": "https://www.fut.gg/players/252371-jude-bellingham/27-50584019/"
+  },
+  {
+    "id": 16,
+    "name": "Jude Bellingham",
+    "rating": 91,
+    "version": "UEFA Champions League RTTK",
+    "category": "особые",
+    "position": "CAM",
+    "club": "Real Madrid",
+    "nation": "England",
+    "stats": {
+      "PAC": 80,
+      "SHO": 90,
+      "PAS": 87,
+      "DRI": 91,
+      "DEF": 80,
+      "PHY": 86
+    },
+    "image": "fifa_cards/Bellingham.png",
+    "futgg_url": "https://www.fut.gg/players/252371-jude-bellingham/27-117692883/"
+  },
+  {
+    "id": 17,
+    "name": "Dimitar Berbatov",
+    "rating": 89,
+    "version": "PL Barclaysmen Hero",
+    "category": "особые",
+    "position": "ST",
+    "club": "HERO",
+    "nation": "Bulgaria",
+    "stats": {
+      "PAC": 85,
+      "SHO": 87,
+      "PAS": 83,
+      "DRI": 91,
+      "DEF": 36,
+      "PHY": 77
+    },
+    "image": "fifa_cards/Berbatov.png",
+    "futgg_url": "https://www.fut.gg/players/30110-dimitar-berbatov/27-83916190/"
+  },
+  {
+    "id": 18,
+    "name": "Dennis Bergkamp",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Netherlands",
+    "stats": {
+      "PAC": 83,
+      "SHO": 89,
+      "PAS": 85,
+      "DRI": 89,
+      "DEF": 35,
+      "PHY": 76
+    },
+    "image": "fifa_cards/Bergkamp.png",
+    "futgg_url": "https://www.fut.gg/players/238388-dennis-bergkamp/27-238388/"
+  },
+  {
+    "id": 19,
+    "name": "George Best",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "RW",
+    "club": "ICON",
+    "nation": "Northern Ireland",
+    "stats": {
+      "PAC": 91,
+      "SHO": 89,
+      "PAS": 82,
+      "DRI": 92,
+      "DEF": 56,
+      "PHY": 69
+    },
+    "image": "fifa_cards/Best (90 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/226764-george-best/27-226764/"
+  },
+  {
+    "id": 20,
+    "name": "George Best",
+    "rating": 92,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "RW",
+    "club": "ICON",
+    "nation": "Northern Ireland",
+    "stats": {
+      "PAC": 93,
+      "SHO": 90,
+      "PAS": 85,
+      "DRI": 93,
+      "DEF": 60,
+      "PHY": 73
+    },
+    "image": "fifa_cards/Best.png",
+    "futgg_url": "https://www.fut.gg/players/226764-george-best/27-84112844/"
+  },
+  {
+    "id": 21,
+    "name": "Laurent Blanc",
+    "rating": 90,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "CDM",
+    "club": "ICON",
+    "nation": "France",
+    "stats": {
+      "PAC": 82,
+      "SHO": 77,
+      "PAS": 80,
+      "DRI": 83,
+      "DEF": 92,
+      "PHY": 88
+    },
+    "image": "fifa_cards/Blanc.png",
+    "futgg_url": "https://www.fut.gg/players/238443-laurent-blanc/27-84124523/"
+  },
+  {
+    "id": 22,
+    "name": "Bruno Fernandes",
+    "rating": 90,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "CAM",
+    "club": "Man Utd",
+    "nation": "Portugal",
+    "stats": {
+      "PAC": 81,
+      "SHO": 86,
+      "PAS": 93,
+      "DRI": 86,
+      "DEF": 70,
+      "PHY": 76
+    },
+    "image": "fifa_cards/Bruno Fernandes (90 Team of the week).png",
+    "futgg_url": "https://www.fut.gg/players/212198-bruno-fernandes/27-84098278/"
+  },
+  {
+    "id": 23,
+    "name": "Bruno Fernandes",
+    "rating": 90,
+    "version": "Thunderstruck",
+    "category": "особые",
+    "position": "CAM",
+    "club": "Man Utd",
+    "nation": "Portugal",
+    "stats": {
+      "PAC": 82,
+      "SHO": 87,
+      "PAS": 94,
+      "DRI": 87,
+      "DEF": 76,
+      "PHY": 83
+    },
+    "image": "fifa_cards/Bruno Fernandes.png",
+    "futgg_url": "https://www.fut.gg/players/212198-bruno-fernandes/27-50543846/"
+  },
+  {
+    "id": 24,
+    "name": "Gianluigi Buffon",
+    "rating": 92,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "GK",
+    "club": "ICON",
+    "nation": "Italy",
+    "stats": {
+      "DIV": 95,
+      "HAN": 88,
+      "KIC": 79,
+      "REF": 94,
+      "SPD": 51,
+      "POS": 90
+    },
+    "image": "fifa_cards/Buffon.png",
+    "futgg_url": "https://www.fut.gg/players/1179-gianluigi-buffon/27-1179/"
+  },
+  {
+    "id": 25,
+    "name": "Cafu",
+    "rating": 91,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "RB",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 90,
+      "SHO": 56,
+      "PAS": 84,
+      "DRI": 85,
+      "DEF": 88,
+      "PHY": 83
+    },
+    "image": "fifa_cards/Cafu.png",
+    "futgg_url": "https://www.fut.gg/players/5003-cafu/27-5003/"
+  },
+  {
+    "id": 26,
+    "name": "Eric Cantona",
+    "rating": 90,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "France",
+    "stats": {
+      "PAC": 87,
+      "SHO": 90,
+      "PAS": 88,
+      "DRI": 91,
+      "DEF": 51,
+      "PHY": 89
+    },
+    "image": "fifa_cards/Cantona.png",
+    "futgg_url": "https://www.fut.gg/players/167198-eric-cantona/27-84053278/"
+  },
+  {
+    "id": 27,
+    "name": "Carles Puyol",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CB",
+    "club": "ICON",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 75,
+      "SHO": 46,
+      "PAS": 66,
+      "DRI": 60,
+      "DEF": 91,
+      "PHY": 88
+    },
+    "image": "fifa_cards/Carles Puyol.png",
+    "futgg_url": "https://www.fut.gg/players/238384-carles-puyol/27-238384/"
+  },
+  {
+    "id": 28,
+    "name": "Carlos Alberto",
+    "rating": 91,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "RB",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 89,
+      "SHO": 64,
+      "PAS": 82,
+      "DRI": 84,
+      "DEF": 88,
+      "PHY": 85
+    },
+    "image": "fifa_cards/Carlos Alberto (91 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/167135-carlos-alberto/27-167135/"
+  },
+  {
+    "id": 29,
+    "name": "Carlos Alberto",
+    "rating": 92,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "RB",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 90,
+      "SHO": 65,
+      "PAS": 83,
+      "DRI": 85,
+      "DEF": 90,
+      "PHY": 87
+    },
+    "image": "fifa_cards/Carlos Alberto.png",
+    "futgg_url": "https://www.fut.gg/players/167135-carlos-alberto/27-84053215/"
+  },
+  {
+    "id": 30,
+    "name": "Casillas",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "GK",
+    "club": "ICON",
+    "nation": "Spain",
+    "stats": {
+      "DIV": 90,
+      "HAN": 88,
+      "KIC": 84,
+      "REF": 93,
+      "SPD": 59,
+      "POS": 88
+    },
+    "image": "fifa_cards/Casillas.png",
+    "futgg_url": "https://www.fut.gg/players/5479-casillas/27-5479/"
+  },
+  {
+    "id": 31,
+    "name": "Cha Bum Kun",
+    "rating": 89,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Korea Republic",
+    "stats": {
+      "PAC": 89,
+      "SHO": 90,
+      "PAS": 80,
+      "DRI": 87,
+      "DEF": 61,
+      "PHY": 85
+    },
+    "image": "fifa_cards/Cha Bum Kun.png",
+    "futgg_url": "https://www.fut.gg/players/191208-cha-bum-kun/27-84077288/"
+  },
+  {
+    "id": 32,
+    "name": "Bobby Charlton",
+    "rating": 92,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "England",
+    "stats": {
+      "PAC": 90,
+      "SHO": 91,
+      "PAS": 87,
+      "DRI": 91,
+      "DEF": 50,
+      "PHY": 74
+    },
+    "image": "fifa_cards/Charlton.png",
+    "futgg_url": "https://www.fut.gg/players/230025-bobby-charlton/27-230025/"
+  },
+  {
+    "id": 33,
+    "name": "Tabitha Chawinga",
+    "rating": 89,
+    "version": "UEFA Women's Champions League RTTK",
+    "category": "особые",
+    "position": "LW",
+    "club": "OL Lyonnes",
+    "nation": "Malawi",
+    "stats": {
+      "PAC": 96,
+      "SHO": 85,
+      "PAS": 80,
+      "DRI": 88,
+      "DEF": 37,
+      "PHY": 84
+    },
+    "image": "fifa_cards/Chawinga (89 UEFA Women's Champions League RTTK).png",
+    "futgg_url": "https://www.fut.gg/players/278219-tabitha-chawinga/27-50609867/"
+  },
+  {
+    "id": 34,
+    "name": "Temwa Chawinga",
+    "rating": 90,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "LM",
+    "club": "KC Current",
+    "nation": "Malawi",
+    "stats": {
+      "PAC": 92,
+      "SHO": 84,
+      "PAS": 83,
+      "DRI": 87,
+      "DEF": 48,
+      "PHY": 86
+    },
+    "image": "fifa_cards/Chawinga.png",
+    "futgg_url": "https://www.fut.gg/players/279799-temwa-chawinga/27-50611447/"
+  },
+  {
+    "id": 35,
+    "name": "Giorgio Chiellini",
+    "rating": 90,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "CB",
+    "club": "ICON",
+    "nation": "Italy",
+    "stats": {
+      "PAC": 81,
+      "SHO": 57,
+      "PAS": 65,
+      "DRI": 66,
+      "DEF": 94,
+      "PHY": 91
+    },
+    "image": "fifa_cards/Chiellini.png",
+    "futgg_url": "https://www.fut.gg/players/138956-giorgio-chiellini/27-84025036/"
+  },
+  {
+    "id": 36,
+    "name": "Claudia Pina",
+    "rating": 91,
+    "version": "Thunderstruck",
+    "category": "особые",
+    "position": "LW",
+    "club": "FC Barcelona",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 93,
+      "SHO": 92,
+      "PAS": 87,
+      "DRI": 90,
+      "DEF": 47,
+      "PHY": 75
+    },
+    "image": "fifa_cards/Claudia Pina.png",
+    "futgg_url": "https://www.fut.gg/players/262531-claudia-pina/27-67371395/"
+  },
+  {
+    "id": 37,
+    "name": "Thibaut Courtois",
+    "rating": 90,
+    "version": "Rare",
+    "category": "золото",
+    "position": "GK",
+    "club": "Real Madrid",
+    "nation": "Belgium",
+    "stats": {
+      "DIV": 87,
+      "HAN": 89,
+      "KIC": 78,
+      "REF": 90,
+      "SPD": 46,
+      "POS": 90
+    },
+    "image": "fifa_cards/Courtois.png",
+    "futgg_url": "https://www.fut.gg/players/192119-thibaut-courtois/27-192119/"
+  },
+  {
+    "id": 38,
+    "name": "Johan Cruyff",
+    "rating": 93,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "Netherlands",
+    "stats": {
+      "PAC": 90,
+      "SHO": 91,
+      "PAS": 90,
+      "DRI": 94,
+      "DEF": 42,
+      "PHY": 73
+    },
+    "image": "fifa_cards/Cruyff.png",
+    "futgg_url": "https://www.fut.gg/players/190045-johan-cruyff/27-190045/"
+  },
+  {
+    "id": 39,
+    "name": "Kenny Dalglish",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Scotland",
+    "stats": {
+      "PAC": 89,
+      "SHO": 90,
+      "PAS": 83,
+      "DRI": 89,
+      "DEF": 41,
+      "PHY": 73
+    },
+    "image": "fifa_cards/Dalglish.png",
+    "futgg_url": "https://www.fut.gg/players/247699-kenny-dalglish/27-247699/"
+  },
+  {
+    "id": 40,
+    "name": "David Raya",
+    "rating": 89,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "GK",
+    "club": "Arsenal",
+    "nation": "Spain",
+    "stats": {
+      "DIV": 88,
+      "HAN": 87,
+      "KIC": 89,
+      "REF": 89,
+      "SPD": 60,
+      "POS": 88
+    },
+    "image": "fifa_cards/David Raya.png",
+    "futgg_url": "https://www.fut.gg/players/220901-david-raya/27-67329765/"
+  },
+  {
+    "id": 41,
+    "name": "David Silva",
+    "rating": 91,
+    "version": "PL Barclaysmen ICON",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 83,
+      "SHO": 86,
+      "PAS": 91,
+      "DRI": 93,
+      "DEF": 52,
+      "PHY": 67
+    },
+    "image": "fifa_cards/David Silva.png",
+    "futgg_url": "https://www.fut.gg/players/168542-david-silva/27-67277406/"
+  },
+  {
+    "id": 42,
+    "name": "Alessandro Del Piero",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "Italy",
+    "stats": {
+      "PAC": 83,
+      "SHO": 90,
+      "PAS": 87,
+      "DRI": 91,
+      "DEF": 41,
+      "PHY": 69
+    },
+    "image": "fifa_cards/Del Piero.png",
+    "futgg_url": "https://www.fut.gg/players/238382-alessandro-del-piero/27-238382/"
+  },
+  {
+    "id": 43,
+    "name": "Ousmane Dembélé",
+    "rating": 90,
+    "version": "Rare",
+    "category": "золото",
+    "position": "ST",
+    "club": "PSG",
+    "nation": "France",
+    "stats": {
+      "PAC": 90,
+      "SHO": 89,
+      "PAS": 83,
+      "DRI": 93,
+      "DEF": 55,
+      "PHY": 70
+    },
+    "image": "fifa_cards/Dembélé (90 Rare).png",
+    "futgg_url": "https://www.fut.gg/players/231443-ousmane-dembele/27-231443/"
+  },
+  {
+    "id": 44,
+    "name": "Ousmane Dembélé",
+    "rating": 91,
+    "version": "UEFA Champions League RTTK",
+    "category": "особые",
+    "position": "ST",
+    "club": "PSG",
+    "nation": "France",
+    "stats": {
+      "PAC": 91,
+      "SHO": 90,
+      "PAS": 85,
+      "DRI": 94,
+      "DEF": 56,
+      "PHY": 71
+    },
+    "image": "fifa_cards/Dembélé.png",
+    "futgg_url": "https://www.fut.gg/players/231443-ousmane-dembele/27-50563091/"
+  },
+  {
+    "id": 45,
+    "name": "Marcel Desailly",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CB",
+    "club": "ICON",
+    "nation": "France",
+    "stats": {
+      "PAC": 82,
+      "SHO": 51,
+      "PAS": 65,
+      "DRI": 67,
+      "DEF": 89,
+      "PHY": 89
+    },
+    "image": "fifa_cards/Desailly.png",
+    "futgg_url": "https://www.fut.gg/players/1116-marcel-desailly/27-1116/"
+  },
+  {
+    "id": 46,
+    "name": "Gianluigi Donnarumma",
+    "rating": 90,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "GK",
+    "club": "Manchester City",
+    "nation": "Italy",
+    "stats": {
+      "DIV": 91,
+      "HAN": 84,
+      "KIC": 74,
+      "REF": 91,
+      "SPD": 48,
+      "POS": 89
+    },
+    "image": "fifa_cards/Donnarumma.png",
+    "futgg_url": "https://www.fut.gg/players/230621-gianluigi-donnarumma/27-50562269/"
+  },
+  {
+    "id": 47,
+    "name": "Didier Drogba",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Ivory Coast",
+    "stats": {
+      "PAC": 87,
+      "SHO": 90,
+      "PAS": 74,
+      "DRI": 81,
+      "DEF": 44,
+      "PHY": 90
+    },
+    "image": "fifa_cards/Drogba (89 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/31432-didier-drogba/27-31432/"
+  },
+  {
+    "id": 48,
+    "name": "Didier Drogba",
+    "rating": 90,
+    "version": "PL Barclaysmen ICON",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Ivory Coast",
+    "stats": {
+      "PAC": 88,
+      "SHO": 91,
+      "PAS": 80,
+      "DRI": 83,
+      "DEF": 45,
+      "PHY": 91
+    },
+    "image": "fifa_cards/Drogba.png",
+    "futgg_url": "https://www.fut.gg/players/31432-didier-drogba/27-83917512/"
+  },
+  {
+    "id": 49,
+    "name": "Luis Díaz",
+    "rating": 89,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "LM",
+    "club": "FC Bayern München",
+    "nation": "Colombia",
+    "stats": {
+      "PAC": 84,
+      "SHO": 84,
+      "PAS": 85,
+      "DRI": 88,
+      "DEF": 45,
+      "PHY": 77
+    },
+    "image": "fifa_cards/Díaz (89 Team of the week).png",
+    "futgg_url": "https://www.fut.gg/players/241084-luis-diaz/27-67349948/"
+  },
+  {
+    "id": 50,
+    "name": "Luis Díaz",
+    "rating": 90,
+    "version": "UEFA Champions League RTTK",
+    "category": "особые",
+    "position": "LM",
+    "club": "FC Bayern München",
+    "nation": "Colombia",
+    "stats": {
+      "PAC": 88,
+      "SHO": 86,
+      "PAS": 87,
+      "DRI": 90,
+      "DEF": 46,
+      "PHY": 78
+    },
+    "image": "fifa_cards/Díaz.png",
+    "futgg_url": "https://www.fut.gg/players/241084-luis-diaz/27-134458812/"
+  },
+  {
+    "id": 51,
+    "name": "Emilio Butragueño",
+    "rating": 91,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 94,
+      "SHO": 91,
+      "PAS": 80,
+      "DRI": 93,
+      "DEF": 42,
+      "PHY": 68
+    },
+    "image": "fifa_cards/Emilio Butragueño.png",
+    "futgg_url": "https://www.fut.gg/players/191695-emilio-butragueno/27-84077775/"
+  },
+  {
+    "id": 52,
+    "name": "Michaël Essien",
+    "rating": 89,
+    "version": "PL Barclaysmen ICON",
+    "category": "иконы",
+    "position": "CDM",
+    "club": "ICON",
+    "nation": "Ghana",
+    "stats": {
+      "PAC": 83,
+      "SHO": 84,
+      "PAS": 81,
+      "DRI": 81,
+      "DEF": 88,
+      "PHY": 90
+    },
+    "image": "fifa_cards/Essien.png",
+    "futgg_url": "https://www.fut.gg/players/45674-michael-essien/27-83931754/"
+  },
+  {
+    "id": 53,
+    "name": "Samuel Eto'o",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Cameroon",
+    "stats": {
+      "PAC": 92,
+      "SHO": 90,
+      "PAS": 79,
+      "DRI": 87,
+      "DEF": 45,
+      "PHY": 80
+    },
+    "image": "fifa_cards/Eto'o.png",
+    "futgg_url": "https://www.fut.gg/players/9676-samuel-etoo/27-9676/"
+  },
+  {
+    "id": 54,
+    "name": "Eusébio",
+    "rating": 91,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Portugal",
+    "stats": {
+      "PAC": 92,
+      "SHO": 92,
+      "PAS": 84,
+      "DRI": 91,
+      "DEF": 44,
+      "PHY": 77
+    },
+    "image": "fifa_cards/Eusébio.png",
+    "futgg_url": "https://www.fut.gg/players/242519-eusebio/27-242519/"
+  },
+  {
+    "id": 55,
+    "name": "Rio Ferdinand",
+    "rating": 90,
+    "version": "PL Barclaysmen ICON",
+    "category": "иконы",
+    "position": "CB",
+    "club": "ICON",
+    "nation": "England",
+    "stats": {
+      "PAC": 87,
+      "SHO": 50,
+      "PAS": 75,
+      "DRI": 75,
+      "DEF": 91,
+      "PHY": 88
+    },
+    "image": "fifa_cards/Ferdinand.png",
+    "futgg_url": "https://www.fut.gg/players/7289-rio-ferdinand/27-83893369/"
+  },
+  {
+    "id": 56,
+    "name": "Fernando Torres",
+    "rating": 90,
+    "version": "PL Barclaysmen ICON",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 91,
+      "SHO": 89,
+      "PAS": 77,
+      "DRI": 88,
+      "DEF": 46,
+      "PHY": 81
+    },
+    "image": "fifa_cards/Fernando Torres.png",
+    "futgg_url": "https://www.fut.gg/players/49369-fernando-torres/27-117489881/"
+  },
+  {
+    "id": 57,
+    "name": "Formiga",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CDM",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 82,
+      "SHO": 78,
+      "PAS": 85,
+      "DRI": 85,
+      "DEF": 90,
+      "PHY": 86
+    },
+    "image": "fifa_cards/Formiga (90 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/226895-miraildes-maciel-mota-formiga/27-226895/"
+  },
+  {
+    "id": 58,
+    "name": "Formiga",
+    "rating": 90,
+    "version": "Champion International Icon",
+    "category": "иконы",
+    "position": "CDM",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 82,
+      "SHO": 82,
+      "PAS": 82,
+      "DRI": 87,
+      "DEF": 87,
+      "PHY": 90
+    },
+    "image": "fifa_cards/Formiga.png",
+    "futgg_url": "https://www.fut.gg/players/226895-miraildes-maciel-mota-formiga/27-67335759/"
+  },
+  {
+    "id": 59,
+    "name": "Julie Foudy",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "United States",
+    "stats": {
+      "PAC": 80,
+      "SHO": 84,
+      "PAS": 88,
+      "DRI": 87,
+      "DEF": 76,
+      "PHY": 81
+    },
+    "image": "fifa_cards/Foudy.png",
+    "futgg_url": "https://www.fut.gg/players/71608-julie-foudy/27-71608/"
+  },
+  {
+    "id": 60,
+    "name": "Gabriel",
+    "rating": 89,
+    "version": "Rare",
+    "category": "золото",
+    "position": "CB",
+    "club": "Arsenal",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 64,
+      "SHO": 44,
+      "PAS": 64,
+      "DRI": 66,
+      "DEF": 91,
+      "PHY": 84
+    },
+    "image": "fifa_cards/Gabriel (89 Rare).png",
+    "futgg_url": "https://www.fut.gg/players/232580-gabriel/27-232580/"
+  },
+  {
+    "id": 61,
+    "name": "Gabriel",
+    "rating": 90,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "CB",
+    "club": "Arsenal",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 76,
+      "SHO": 45,
+      "PAS": 66,
+      "DRI": 70,
+      "DEF": 92,
+      "PHY": 85
+    },
+    "image": "fifa_cards/Gabriel (90 Team of the week).png",
+    "futgg_url": "https://www.fut.gg/players/232580-gabriel/27-50564228/"
+  },
+  {
+    "id": 62,
+    "name": "Gabriel",
+    "rating": 91,
+    "version": "Thunderstruck",
+    "category": "особые",
+    "position": "CB",
+    "club": "Arsenal",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 81,
+      "SHO": 46,
+      "PAS": 70,
+      "DRI": 75,
+      "DEF": 93,
+      "PHY": 88
+    },
+    "image": "fifa_cards/Gabriel.png",
+    "futgg_url": "https://www.fut.gg/players/232580-gabriel/27-117673092/"
+  },
+  {
+    "id": 63,
+    "name": "Garrincha",
+    "rating": 93,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "RW",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 90,
+      "SHO": 87,
+      "PAS": 92,
+      "DRI": 95,
+      "DEF": 40,
+      "PHY": 66
+    },
+    "image": "fifa_cards/Garrincha (93 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/247553-garrincha/27-247553/"
+  },
+  {
+    "id": 64,
+    "name": "Garrincha",
+    "rating": 94,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "RW",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 91,
+      "SHO": 89,
+      "PAS": 93,
+      "DRI": 96,
+      "DEF": 42,
+      "PHY": 71
+    },
+    "image": "fifa_cards/Garrincha.png",
+    "futgg_url": "https://www.fut.gg/players/247553-garrincha/27-84133633/"
+  },
+  {
+    "id": 65,
+    "name": "Steven Gerrard",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "England",
+    "stats": {
+      "PAC": 80,
+      "SHO": 88,
+      "PAS": 89,
+      "DRI": 86,
+      "DEF": 78,
+      "PHY": 83
+    },
+    "image": "fifa_cards/Gerrard (89 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/13743-steven-gerrard/27-13743/"
+  },
+  {
+    "id": 66,
+    "name": "Steven Gerrard",
+    "rating": 91,
+    "version": "PL Barclaysmen ICON",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "England",
+    "stats": {
+      "PAC": 83,
+      "SHO": 91,
+      "PAS": 91,
+      "DRI": 88,
+      "DEF": 81,
+      "PHY": 85
+    },
+    "image": "fifa_cards/Gerrard.png",
+    "futgg_url": "https://www.fut.gg/players/13743-steven-gerrard/27-83899823/"
+  },
+  {
+    "id": 67,
+    "name": "David Ginola",
+    "rating": 89,
+    "version": "Base Hero",
+    "category": "особые",
+    "position": "LM",
+    "club": "HERO",
+    "nation": "France",
+    "stats": {
+      "PAC": 90,
+      "SHO": 88,
+      "PAS": 87,
+      "DRI": 91,
+      "DEF": 55,
+      "PHY": 84
+    },
+    "image": "fifa_cards/Ginola (89 Base Hero).png",
+    "futgg_url": "https://www.fut.gg/players/191972-david-ginola/27-191972/"
+  },
+  {
+    "id": 68,
+    "name": "David Ginola",
+    "rating": 90,
+    "version": "Ultimate Scream Hero",
+    "category": "особые",
+    "position": "ST",
+    "club": "HERO",
+    "nation": "France",
+    "stats": {
+      "PAC": 91,
+      "SHO": 90,
+      "PAS": 88,
+      "DRI": 92,
+      "DEF": 56,
+      "PHY": 85
+    },
+    "image": "fifa_cards/Ginola.png",
+    "futgg_url": "https://www.fut.gg/players/191972-david-ginola/27-84078052/"
+  },
+  {
+    "id": 69,
+    "name": "Caroline Graham Hansen",
+    "rating": 89,
+    "version": "Rare",
+    "category": "золото",
+    "position": "RW",
+    "club": "FC Barcelona",
+    "nation": "Norway",
+    "stats": {
+      "PAC": 88,
+      "SHO": 87,
+      "PAS": 88,
+      "DRI": 90,
+      "DEF": 47,
+      "PHY": 76
+    },
+    "image": "fifa_cards/Graham Hansen (89 Rare).png",
+    "futgg_url": "https://www.fut.gg/players/227102-caroline-graham-hansen/27-227102/"
+  },
+  {
+    "id": 70,
+    "name": "Caroline Graham Hansen",
+    "rating": 90,
+    "version": "Thunderstruck",
+    "category": "особые",
+    "position": "RW",
+    "club": "FC Barcelona",
+    "nation": "Norway",
+    "stats": {
+      "PAC": 89,
+      "SHO": 88,
+      "PAS": 89,
+      "DRI": 91,
+      "DEF": 50,
+      "PHY": 77
+    },
+    "image": "fifa_cards/Graham Hansen.png",
+    "futgg_url": "https://www.fut.gg/players/227102-caroline-graham-hansen/27-50558750/"
+  },
+  {
+    "id": 71,
+    "name": "Ruud Gullit",
+    "rating": 91,
+    "version": "Champion International Icon",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "Netherlands",
+    "stats": {
+      "PAC": 85,
+      "SHO": 89,
+      "PAS": 90,
+      "DRI": 86,
+      "DEF": 81,
+      "PHY": 92
+    },
+    "image": "fifa_cards/Gullit (91 Champion International Icon).png",
+    "futgg_url": "https://www.fut.gg/players/214100-ruud-gullit/27-67322964/"
+  },
+  {
+    "id": 72,
+    "name": "Ruud Gullit",
+    "rating": 91,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "Netherlands",
+    "stats": {
+      "PAC": 86,
+      "SHO": 88,
+      "PAS": 89,
+      "DRI": 87,
+      "DEF": 80,
+      "PHY": 88
+    },
+    "image": "fifa_cards/Gullit.png",
+    "futgg_url": "https://www.fut.gg/players/214100-ruud-gullit/27-214100/"
+  },
+  {
+    "id": 73,
+    "name": "Erling Haaland",
+    "rating": 91,
+    "version": "Destined for Glory",
+    "category": "особые",
+    "position": "ST",
+    "club": "Manchester City",
+    "nation": "Norway",
+    "stats": {
+      "PAC": 88,
+      "SHO": 93,
+      "PAS": 73,
+      "DRI": 81,
+      "DEF": 47,
+      "PHY": 90
+    },
+    "image": "fifa_cards/Haaland (91 Destined for Glory).png",
+    "futgg_url": "https://www.fut.gg/players/239085-erling-haaland/27-50570733/"
+  },
+  {
+    "id": 74,
+    "name": "Erling Haaland",
+    "rating": 91,
+    "version": "Rare",
+    "category": "золото",
+    "position": "ST",
+    "club": "Manchester City",
+    "nation": "Norway",
+    "stats": {
+      "PAC": 87,
+      "SHO": 92,
+      "PAS": 71,
+      "DRI": 80,
+      "DEF": 47,
+      "PHY": 89
+    },
+    "image": "fifa_cards/Haaland (91 Rare).png",
+    "futgg_url": "https://www.fut.gg/players/239085-erling-haaland/27-239085/"
+  },
+  {
+    "id": 75,
+    "name": "Erling Haaland",
+    "rating": 92,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "ST",
+    "club": "Manchester City",
+    "nation": "Norway",
+    "stats": {
+      "PAC": 88,
+      "SHO": 93,
+      "PAS": 73,
+      "DRI": 81,
+      "DEF": 49,
+      "PHY": 90
+    },
+    "image": "fifa_cards/Haaland.png",
+    "futgg_url": "https://www.fut.gg/players/239085-erling-haaland/27-84125165/"
+  },
+  {
+    "id": 76,
+    "name": "Mia Hamm",
+    "rating": 93,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "United States",
+    "stats": {
+      "PAC": 92,
+      "SHO": 93,
+      "PAS": 86,
+      "DRI": 92,
+      "DEF": 54,
+      "PHY": 81
+    },
+    "image": "fifa_cards/Hamm (93 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/275243-mia-hamm/27-275243/"
+  },
+  {
+    "id": 77,
+    "name": "Mia Hamm",
+    "rating": 94,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "United States",
+    "stats": {
+      "PAC": 93,
+      "SHO": 94,
+      "PAS": 87,
+      "DRI": 93,
+      "DEF": 55,
+      "PHY": 82
+    },
+    "image": "fifa_cards/Hamm.png",
+    "futgg_url": "https://www.fut.gg/players/275243-mia-hamm/27-84161323/"
+  },
+  {
+    "id": 78,
+    "name": "Yui Hasegawa",
+    "rating": 89,
+    "version": "UEFA Women's Champions League RTTK",
+    "category": "особые",
+    "position": "CDM",
+    "club": "Manchester City",
+    "nation": "Japan",
+    "stats": {
+      "PAC": 81,
+      "SHO": 75,
+      "PAS": 89,
+      "DRI": 89,
+      "DEF": 85,
+      "PHY": 79
+    },
+    "image": "fifa_cards/Hasegawa.png",
+    "futgg_url": "https://www.fut.gg/players/245830-yui-hasegawa/27-50577478/"
+  },
+  {
+    "id": 79,
+    "name": "Tobin Heath",
+    "rating": 90,
+    "version": "Champion International Icon",
+    "category": "иконы",
+    "position": "RW",
+    "club": "ICON",
+    "nation": "United States",
+    "stats": {
+      "PAC": 87,
+      "SHO": 88,
+      "PAS": 85,
+      "DRI": 91,
+      "DEF": 53,
+      "PHY": 75
+    },
+    "image": "fifa_cards/Heath (90 Champion International Icon).png",
+    "futgg_url": "https://www.fut.gg/players/226330-tobin-heath/27-67335194/"
+  },
+  {
+    "id": 80,
+    "name": "Tobin Heath",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "RW",
+    "club": "ICON",
+    "nation": "United States",
+    "stats": {
+      "PAC": 88,
+      "SHO": 84,
+      "PAS": 87,
+      "DRI": 93,
+      "DEF": 55,
+      "PHY": 73
+    },
+    "image": "fifa_cards/Heath.png",
+    "futgg_url": "https://www.fut.gg/players/226330-tobin-heath/27-226330/"
+  },
+  {
+    "id": 81,
+    "name": "Thierry Henry",
+    "rating": 91,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "France",
+    "stats": {
+      "PAC": 93,
+      "SHO": 90,
+      "PAS": 84,
+      "DRI": 90,
+      "DEF": 51,
+      "PHY": 78
+    },
+    "image": "fifa_cards/Henry (91 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/1625-thierry-henry/27-1625/"
+  },
+  {
+    "id": 82,
+    "name": "Thierry Henry",
+    "rating": 92,
+    "version": "PL Barclaysmen ICON",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "France",
+    "stats": {
+      "PAC": 94,
+      "SHO": 91,
+      "PAS": 85,
+      "DRI": 91,
+      "DEF": 52,
+      "PHY": 80
+    },
+    "image": "fifa_cards/Henry.png",
+    "futgg_url": "https://www.fut.gg/players/1625-thierry-henry/27-83887705/"
+  },
+  {
+    "id": 83,
+    "name": "Hulk",
+    "rating": 90,
+    "version": "Hall of FUT: Unleashed",
+    "category": "особые",
+    "position": "ST",
+    "club": "HALL OF FUT",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 92,
+      "SHO": 90,
+      "PAS": 85,
+      "DRI": 90,
+      "DEF": 50,
+      "PHY": 90
+    },
+    "image": "fifa_cards/Hulk.png",
+    "futgg_url": "https://www.fut.gg/players/189362-givanildo-vieira-de-souza/27-50521010/"
+  },
+  {
+    "id": 84,
+    "name": "Zlatan Ibrahimović",
+    "rating": 91,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Sweden",
+    "stats": {
+      "PAC": 84,
+      "SHO": 93,
+      "PAS": 82,
+      "DRI": 90,
+      "DEF": 46,
+      "PHY": 89
+    },
+    "image": "fifa_cards/Ibrahimović (91 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/27-41236/"
+  },
+  {
+    "id": 85,
+    "name": "Zlatan Ibrahimović",
+    "rating": 92,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Sweden",
+    "stats": {
+      "PAC": 87,
+      "SHO": 94,
+      "PAS": 83,
+      "DRI": 91,
+      "DEF": 47,
+      "PHY": 90
+    },
+    "image": "fifa_cards/Ibrahimović.png",
+    "futgg_url": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/27-83927316/"
+  },
+  {
+    "id": 86,
+    "name": "Iniesta",
+    "rating": 92,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 83,
+      "SHO": 80,
+      "PAS": 91,
+      "DRI": 92,
+      "DEF": 62,
+      "PHY": 68
+    },
+    "image": "fifa_cards/Iniesta.png",
+    "futgg_url": "https://www.fut.gg/players/41-iniesta/27-41/"
+  },
+  {
+    "id": 87,
+    "name": "Oliver Kahn",
+    "rating": 91,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "GK",
+    "club": "ICON",
+    "nation": "Germany",
+    "stats": {
+      "DIV": 93,
+      "HAN": 86,
+      "KIC": 70,
+      "REF": 95,
+      "SPD": 57,
+      "POS": 89
+    },
+    "image": "fifa_cards/Kahn (91 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/488-oliver-kahn/27-488/"
+  },
+  {
+    "id": 88,
+    "name": "Oliver Kahn",
+    "rating": 92,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "GK",
+    "club": "ICON",
+    "nation": "Germany",
+    "stats": {
+      "DIV": 94,
+      "HAN": 87,
+      "KIC": 72,
+      "REF": 96,
+      "SPD": 60,
+      "POS": 90
+    },
+    "image": "fifa_cards/Kahn.png",
+    "futgg_url": "https://www.fut.gg/players/488-oliver-kahn/27-83886568/"
+  },
+  {
+    "id": 89,
+    "name": "Kaká",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 90,
+      "SHO": 85,
+      "PAS": 87,
+      "DRI": 90,
+      "DEF": 43,
+      "PHY": 71
+    },
+    "image": "fifa_cards/Kaká.png",
+    "futgg_url": "https://www.fut.gg/players/138449-kaka/27-138449/"
+  },
+  {
+    "id": 90,
+    "name": "Harry Kane",
+    "rating": 90,
+    "version": "Rare",
+    "category": "золото",
+    "position": "ST",
+    "club": "FC Bayern München",
+    "nation": "England",
+    "stats": {
+      "PAC": 62,
+      "SHO": 94,
+      "PAS": 83,
+      "DRI": 82,
+      "DEF": 49,
+      "PHY": 83
+    },
+    "image": "fifa_cards/Kane (90 Rare).png",
+    "futgg_url": "https://www.fut.gg/players/202126-harry-kane/27-202126/"
+  },
+  {
+    "id": 91,
+    "name": "Harry Kane",
+    "rating": 91,
+    "version": "Thunderstruck",
+    "category": "особые",
+    "position": "ST",
+    "club": "FC Bayern München",
+    "nation": "England",
+    "stats": {
+      "PAC": 83,
+      "SHO": 95,
+      "PAS": 86,
+      "DRI": 87,
+      "DEF": 52,
+      "PHY": 86
+    },
+    "image": "fifa_cards/Kane.png",
+    "futgg_url": "https://www.fut.gg/players/202126-harry-kane/27-67310990/"
+  },
+  {
+    "id": 92,
+    "name": "Toni Kroos",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "Germany",
+    "stats": {
+      "PAC": 74,
+      "SHO": 82,
+      "PAS": 91,
+      "DRI": 86,
+      "DEF": 76,
+      "PHY": 74
+    },
+    "image": "fifa_cards/Kroos.png",
+    "futgg_url": "https://www.fut.gg/players/182521-toni-kroos/27-182521/"
+  },
+  {
+    "id": 93,
+    "name": "Philipp Lahm",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "RB",
+    "club": "ICON",
+    "nation": "Germany",
+    "stats": {
+      "PAC": 84,
+      "SHO": 68,
+      "PAS": 85,
+      "DRI": 83,
+      "DEF": 86,
+      "PHY": 74
+    },
+    "image": "fifa_cards/Lahm (89 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/121939-philipp-lahm/27-121939/"
+  },
+  {
+    "id": 94,
+    "name": "Philipp Lahm",
+    "rating": 90,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "RB",
+    "club": "ICON",
+    "nation": "Germany",
+    "stats": {
+      "PAC": 85,
+      "SHO": 70,
+      "PAS": 86,
+      "DRI": 84,
+      "DEF": 90,
+      "PHY": 81
+    },
+    "image": "fifa_cards/Lahm.png",
+    "futgg_url": "https://www.fut.gg/players/121939-philipp-lahm/27-84008019/"
+  },
+  {
+    "id": 95,
+    "name": "Lamine Yamal",
+    "rating": 90,
+    "version": "Rare",
+    "category": "золото",
+    "position": "RW",
+    "club": "FC Barcelona",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 86,
+      "SHO": 84,
+      "PAS": 87,
+      "DRI": 93,
+      "DEF": 38,
+      "PHY": 61
+    },
+    "image": "fifa_cards/Lamine Yamal (90 Rare).png",
+    "futgg_url": "https://www.fut.gg/players/277643-lamine-yamal-lamine-yamal/27-277643/"
+  },
+  {
+    "id": 96,
+    "name": "Lamine Yamal",
+    "rating": 91,
+    "version": "Star Performer",
+    "category": "особые",
+    "position": "RW",
+    "club": "FC Barcelona",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 87,
+      "SHO": 85,
+      "PAS": 89,
+      "DRI": 94,
+      "DEF": 40,
+      "PHY": 64
+    },
+    "image": "fifa_cards/Lamine Yamal (91 Star Performer).png",
+    "futgg_url": "https://www.fut.gg/players/277643-lamine-yamal-lamine-yamal/27-84163723/"
+  },
+  {
+    "id": 97,
+    "name": "Lamine Yamal",
+    "rating": 91,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "RW",
+    "club": "FC Barcelona",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 87,
+      "SHO": 85,
+      "PAS": 88,
+      "DRI": 94,
+      "DEF": 40,
+      "PHY": 63
+    },
+    "image": "fifa_cards/Lamine Yamal (91 Team of the week).png",
+    "futgg_url": "https://www.fut.gg/players/277643-lamine-yamal-lamine-yamal/27-67386507/"
+  },
+  {
+    "id": 98,
+    "name": "Lamine Yamal",
+    "rating": 93,
+    "version": "Thunderstruck",
+    "category": "особые",
+    "position": "RW",
+    "club": "FC Barcelona",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 91,
+      "SHO": 88,
+      "PAS": 91,
+      "DRI": 96,
+      "DEF": 44,
+      "PHY": 73
+    },
+    "image": "fifa_cards/Lamine Yamal.png",
+    "futgg_url": "https://www.fut.gg/players/277643-lamine-yamal-lamine-yamal/27-117718155/"
+  },
+  {
+    "id": 99,
+    "name": "Gary Lineker",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "England",
+    "stats": {
+      "PAC": 86,
+      "SHO": 89,
+      "PAS": 71,
+      "DRI": 84,
+      "DEF": 40,
+      "PHY": 75
+    },
+    "image": "fifa_cards/Lineker.png",
+    "futgg_url": "https://www.fut.gg/players/214267-gary-lineker/27-214267/"
+  },
+  {
+    "id": 100,
+    "name": "Luís Figo",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "RW",
+    "club": "ICON",
+    "nation": "Portugal",
+    "stats": {
+      "PAC": 89,
+      "SHO": 84,
+      "PAS": 88,
+      "DRI": 91,
+      "DEF": 38,
+      "PHY": 77
+    },
+    "image": "fifa_cards/Luís Figo.png",
+    "futgg_url": "https://www.fut.gg/players/5589-luis-figo/27-5589/"
+  },
+  {
+    "id": 101,
+    "name": "Lúcio",
+    "rating": 90,
+    "version": "Champion International Icon",
+    "category": "иконы",
+    "position": "CB",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 82,
+      "SHO": 70,
+      "PAS": 72,
+      "DRI": 79,
+      "DEF": 90,
+      "PHY": 91
+    },
+    "image": "fifa_cards/Lúcio.png",
+    "futgg_url": "https://www.fut.gg/players/266690-lucio/27-67375554/"
+  },
+  {
+    "id": 102,
+    "name": "Kobbie Mainoo",
+    "rating": 89,
+    "version": "Future Stars",
+    "category": "особые",
+    "position": "CDM",
+    "club": "Man Utd",
+    "nation": "England",
+    "stats": {
+      "PAC": 81,
+      "SHO": 76,
+      "PAS": 85,
+      "DRI": 90,
+      "DEF": 88,
+      "PHY": 85
+    },
+    "image": "fifa_cards/Mainoo.png",
+    "futgg_url": "https://www.fut.gg/players/269136-kobbie-mainoo/27-50600784/"
+  },
+  {
+    "id": 103,
+    "name": "Claude Makélélé",
+    "rating": 89,
+    "version": "PL Barclaysmen ICON",
+    "category": "иконы",
+    "position": "CDM",
+    "club": "ICON",
+    "nation": "France",
+    "stats": {
+      "PAC": 82,
+      "SHO": 65,
+      "PAS": 80,
+      "DRI": 80,
+      "DEF": 89,
+      "PHY": 88
+    },
+    "image": "fifa_cards/Makélélé.png",
+    "futgg_url": "https://www.fut.gg/players/1668-claude-makelele/27-83887748/"
+  },
+  {
+    "id": 104,
+    "name": "Paolo Maldini",
+    "rating": 93,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CB",
+    "club": "ICON",
+    "nation": "Italy",
+    "stats": {
+      "PAC": 85,
+      "SHO": 55,
+      "PAS": 75,
+      "DRI": 72,
+      "DEF": 95,
+      "PHY": 84
+    },
+    "image": "fifa_cards/Maldini.png",
+    "futgg_url": "https://www.fut.gg/players/238439-paolo-maldini/27-238439/"
+  },
+  {
+    "id": 105,
+    "name": "Diego Armando Maradona",
+    "rating": 95,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "Argentina",
+    "stats": {
+      "PAC": 90,
+      "SHO": 91,
+      "PAS": 91,
+      "DRI": 96,
+      "DEF": 40,
+      "PHY": 77
+    },
+    "image": "fifa_cards/Maradona.png",
+    "futgg_url": "https://www.fut.gg/players/190042-diego-maradona/27-190042/"
+  },
+  {
+    "id": 106,
+    "name": "Mariona",
+    "rating": 89,
+    "version": "Rare",
+    "category": "золото",
+    "position": "CM",
+    "club": "Arsenal",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 79,
+      "SHO": 85,
+      "PAS": 86,
+      "DRI": 90,
+      "DEF": 78,
+      "PHY": 82
+    },
+    "image": "fifa_cards/Mariona (89 Rare).png",
+    "futgg_url": "https://www.fut.gg/players/237288-mariona/27-237288/"
+  },
+  {
+    "id": 107,
+    "name": "Mariona",
+    "rating": 90,
+    "version": "Thunderstruck",
+    "category": "особые",
+    "position": "CM",
+    "club": "Arsenal",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 82,
+      "SHO": 87,
+      "PAS": 88,
+      "DRI": 91,
+      "DEF": 80,
+      "PHY": 83
+    },
+    "image": "fifa_cards/Mariona.png",
+    "futgg_url": "https://www.fut.gg/players/237288-mariona/27-50568936/"
+  },
+  {
+    "id": 108,
+    "name": "Lothar Matthäus",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "Germany",
+    "stats": {
+      "PAC": 88,
+      "SHO": 87,
+      "PAS": 88,
+      "DRI": 81,
+      "DEF": 89,
+      "PHY": 82
+    },
+    "image": "fifa_cards/Matthäus.png",
+    "futgg_url": "https://www.fut.gg/players/238435-lothar-matthaus/27-238435/"
+  },
+  {
+    "id": 109,
+    "name": "Kylian Mbappé",
+    "rating": 91,
+    "version": "Destined for Glory",
+    "category": "особые",
+    "position": "ST",
+    "club": "Real Madrid",
+    "nation": "France",
+    "stats": {
+      "PAC": 96,
+      "SHO": 92,
+      "PAS": 82,
+      "DRI": 92,
+      "DEF": 30,
+      "PHY": 77
+    },
+    "image": "fifa_cards/Mbappé (91 Destined for Glory).png",
+    "futgg_url": "https://www.fut.gg/players/231747-kylian-mbappe/27-50563395/"
+  },
+  {
+    "id": 110,
+    "name": "Kylian Mbappé",
+    "rating": 91,
+    "version": "Rare",
+    "category": "золото",
+    "position": "ST",
+    "club": "Real Madrid",
+    "nation": "France",
+    "stats": {
+      "PAC": 96,
+      "SHO": 91,
+      "PAS": 80,
+      "DRI": 92,
+      "DEF": 29,
+      "PHY": 76
+    },
+    "image": "fifa_cards/Mbappé (91 Rare).png",
+    "futgg_url": "https://www.fut.gg/players/231747-kylian-mbappe/27-231747/"
+  },
+  {
+    "id": 111,
+    "name": "Kylian Mbappé",
+    "rating": 92,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "ST",
+    "club": "Real Madrid",
+    "nation": "France",
+    "stats": {
+      "PAC": 97,
+      "SHO": 92,
+      "PAS": 81,
+      "DRI": 93,
+      "DEF": 31,
+      "PHY": 78
+    },
+    "image": "fifa_cards/Mbappé (92 Team of the week).png",
+    "futgg_url": "https://www.fut.gg/players/231747-kylian-mbappe/27-84117827/"
+  },
+  {
+    "id": 112,
+    "name": "Kylian Mbappé",
+    "rating": 92,
+    "version": "POTM LaLiga EA Sports",
+    "category": "особые",
+    "position": "ST",
+    "club": "Real Madrid",
+    "nation": "France",
+    "stats": {
+      "PAC": 97,
+      "SHO": 92,
+      "PAS": 81,
+      "DRI": 93,
+      "DEF": 30,
+      "PHY": 77
+    },
+    "image": "fifa_cards/Mbappé.png",
+    "futgg_url": "https://www.fut.gg/players/231747-kylian-mbappe/27-151226691/"
+  },
+  {
+    "id": 113,
+    "name": "Lionel Messi",
+    "rating": 89,
+    "version": "Rare",
+    "category": "золото",
+    "position": "CAM",
+    "club": "Inter Miami CF",
+    "nation": "Argentina",
+    "stats": {
+      "PAC": 76,
+      "SHO": 87,
+      "PAS": 89,
+      "DRI": 90,
+      "DEF": 33,
+      "PHY": 63
+    },
+    "image": "fifa_cards/Messi (89 Rare).png",
+    "futgg_url": "https://www.fut.gg/players/158023-lionel-messi/27-158023/"
+  },
+  {
+    "id": 114,
+    "name": "Lionel Messi",
+    "rating": 90,
+    "version": "Ultimate Scream",
+    "category": "особые",
+    "position": "RW",
+    "club": "Inter Miami CF",
+    "nation": "Argentina",
+    "stats": {
+      "PAC": 85,
+      "SHO": 88,
+      "PAS": 90,
+      "DRI": 91,
+      "DEF": 34,
+      "PHY": 64
+    },
+    "image": "fifa_cards/Messi.png",
+    "futgg_url": "https://www.fut.gg/players/158023-lionel-messi/27-50489671/"
+  },
+  {
+    "id": 115,
+    "name": "Aya Miyama",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "LM",
+    "club": "ICON",
+    "nation": "Japan",
+    "stats": {
+      "PAC": 84,
+      "SHO": 86,
+      "PAS": 88,
+      "DRI": 90,
+      "DEF": 60,
+      "PHY": 70
+    },
+    "image": "fifa_cards/Miyama.png",
+    "futgg_url": "https://www.fut.gg/players/227002-aya-miyama/27-227002/"
+  },
+  {
+    "id": 116,
+    "name": "Bobby Moore",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CB",
+    "club": "ICON",
+    "nation": "England",
+    "stats": {
+      "PAC": 74,
+      "SHO": 62,
+      "PAS": 81,
+      "DRI": 76,
+      "DEF": 92,
+      "PHY": 83
+    },
+    "image": "fifa_cards/Moore.png",
+    "futgg_url": "https://www.fut.gg/players/190044-bobby-moore/27-190044/"
+  },
+  {
+    "id": 117,
+    "name": "Alex Morgan",
+    "rating": 91,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "United States",
+    "stats": {
+      "PAC": 93,
+      "SHO": 90,
+      "PAS": 80,
+      "DRI": 90,
+      "DEF": 48,
+      "PHY": 77
+    },
+    "image": "fifa_cards/Morgan.png",
+    "futgg_url": "https://www.fut.gg/players/226301-morgan/27-226301/"
+  },
+  {
+    "id": 118,
+    "name": "Gerd Müller",
+    "rating": 92,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Germany",
+    "stats": {
+      "PAC": 87,
+      "SHO": 92,
+      "PAS": 76,
+      "DRI": 85,
+      "DEF": 44,
+      "PHY": 74
+    },
+    "image": "fifa_cards/Müller.png",
+    "futgg_url": "https://www.fut.gg/players/190048-gerd-muller/27-190048/"
+  },
+  {
+    "id": 119,
+    "name": "Samir Nasri",
+    "rating": 89,
+    "version": "PL Barclaysmen Hero",
+    "category": "особые",
+    "position": "CAM",
+    "club": "HERO",
+    "nation": "France",
+    "stats": {
+      "PAC": 87,
+      "SHO": 84,
+      "PAS": 88,
+      "DRI": 91,
+      "DEF": 48,
+      "PHY": 73
+    },
+    "image": "fifa_cards/Nasri.png",
+    "futgg_url": "https://www.fut.gg/players/165239-samir-nasri/27-67274103/"
+  },
+  {
+    "id": 120,
+    "name": "Pavel Nedvěd",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "LM",
+    "club": "ICON",
+    "nation": "Czech Republic",
+    "stats": {
+      "PAC": 86,
+      "SHO": 86,
+      "PAS": 87,
+      "DRI": 88,
+      "DEF": 58,
+      "PHY": 77
+    },
+    "image": "fifa_cards/Nedvěd (89 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/6235-pavel-nedved/27-6235/"
+  },
+  {
+    "id": 121,
+    "name": "Pavel Nedvěd",
+    "rating": 90,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "LM",
+    "club": "ICON",
+    "nation": "Czech Republic",
+    "stats": {
+      "PAC": 88,
+      "SHO": 87,
+      "PAS": 89,
+      "DRI": 90,
+      "DEF": 59,
+      "PHY": 78
+    },
+    "image": "fifa_cards/Nedvěd.png",
+    "futgg_url": "https://www.fut.gg/players/6235-pavel-nedved/27-83892315/"
+  },
+  {
+    "id": 122,
+    "name": "Alessandro Nesta",
+    "rating": 91,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "CB",
+    "club": "ICON",
+    "nation": "Italy",
+    "stats": {
+      "PAC": 84,
+      "SHO": 46,
+      "PAS": 72,
+      "DRI": 75,
+      "DEF": 93,
+      "PHY": 88
+    },
+    "image": "fifa_cards/Nesta.png",
+    "futgg_url": "https://www.fut.gg/players/1088-alessandro-nesta/27-83887168/"
+  },
+  {
+    "id": 123,
+    "name": "Nuno Mendes",
+    "rating": 89,
+    "version": "Rare",
+    "category": "золото",
+    "position": "LB",
+    "club": "PSG",
+    "nation": "Portugal",
+    "stats": {
+      "PAC": 94,
+      "SHO": 77,
+      "PAS": 80,
+      "DRI": 86,
+      "DEF": 84,
+      "PHY": 80
+    },
+    "image": "fifa_cards/Nuno Mendes (89 Rare).png",
+    "futgg_url": "https://www.fut.gg/players/252145-nuno-mendes/27-252145/"
+  },
+  {
+    "id": 124,
+    "name": "Nuno Mendes",
+    "rating": 90,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "LB",
+    "club": "PSG",
+    "nation": "Portugal",
+    "stats": {
+      "PAC": 95,
+      "SHO": 79,
+      "PAS": 82,
+      "DRI": 87,
+      "DEF": 85,
+      "PHY": 82
+    },
+    "image": "fifa_cards/Nuno Mendes.png",
+    "futgg_url": "https://www.fut.gg/players/252145-nuno-mendes/27-84138225/"
+  },
+  {
+    "id": 125,
+    "name": "Michael Olise",
+    "rating": 90,
+    "version": "Rare",
+    "category": "золото",
+    "position": "RM",
+    "club": "FC Bayern München",
+    "nation": "France",
+    "stats": {
+      "PAC": 83,
+      "SHO": 82,
+      "PAS": 89,
+      "DRI": 91,
+      "DEF": 47,
+      "PHY": 69
+    },
+    "image": "fifa_cards/Olise (90 Rare).png",
+    "futgg_url": "https://www.fut.gg/players/247827-michael-olise/27-247827/"
+  },
+  {
+    "id": 126,
+    "name": "Michael Olise",
+    "rating": 91,
+    "version": "POTM Bundesliga",
+    "category": "особые",
+    "position": "RW",
+    "club": "FC Bayern München",
+    "nation": "France",
+    "stats": {
+      "PAC": 84,
+      "SHO": 83,
+      "PAS": 90,
+      "DRI": 92,
+      "DEF": 48,
+      "PHY": 70
+    },
+    "image": "fifa_cards/Olise (91 POTM Bundesliga).png",
+    "futgg_url": "https://www.fut.gg/players/247827-michael-olise/27-84133907/"
+  },
+  {
+    "id": 127,
+    "name": "Michael Olise",
+    "rating": 91,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "RM",
+    "club": "FC Bayern München",
+    "nation": "France",
+    "stats": {
+      "PAC": 84,
+      "SHO": 84,
+      "PAS": 90,
+      "DRI": 92,
+      "DEF": 48,
+      "PHY": 71
+    },
+    "image": "fifa_cards/Olise (91 Team of the week).png",
+    "futgg_url": "https://www.fut.gg/players/247827-michael-olise/27-50579475/"
+  },
+  {
+    "id": 128,
+    "name": "Michael Olise",
+    "rating": 91,
+    "version": "Ultimate Scream",
+    "category": "особые",
+    "position": "CAM",
+    "club": "FC Bayern München",
+    "nation": "France",
+    "stats": {
+      "PAC": 84,
+      "SHO": 86,
+      "PAS": 91,
+      "DRI": 92,
+      "DEF": 50,
+      "PHY": 71
+    },
+    "image": "fifa_cards/Olise.png",
+    "futgg_url": "https://www.fut.gg/players/247827-michael-olise/27-100911123/"
+  },
+  {
+    "id": 129,
+    "name": "Ewa Pajor",
+    "rating": 90,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "ST",
+    "club": "FC Barcelona",
+    "nation": "Poland",
+    "stats": {
+      "PAC": 94,
+      "SHO": 92,
+      "PAS": 68,
+      "DRI": 90,
+      "DEF": 23,
+      "PHY": 75
+    },
+    "image": "fifa_cards/Pajor.png",
+    "futgg_url": "https://www.fut.gg/players/241846-ewa-pajor/27-50573494/"
+  },
+  {
+    "id": 130,
+    "name": "Patri Guijarro",
+    "rating": 89,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "CM",
+    "club": "FC Barcelona",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 80,
+      "SHO": 84,
+      "PAS": 84,
+      "DRI": 89,
+      "DEF": 85,
+      "PHY": 89
+    },
+    "image": "fifa_cards/Patri Guijarro.png",
+    "futgg_url": "https://www.fut.gg/players/237289-patri-guijarro/27-50568937/"
+  },
+  {
+    "id": 131,
+    "name": "Pedri",
+    "rating": 90,
+    "version": "Rare",
+    "category": "золото",
+    "position": "CM",
+    "club": "FC Barcelona",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 76,
+      "SHO": 75,
+      "PAS": 89,
+      "DRI": 91,
+      "DEF": 77,
+      "PHY": 75
+    },
+    "image": "fifa_cards/Pedri (90 Rare).png",
+    "futgg_url": "https://www.fut.gg/players/251854-pedri/27-251854/"
+  },
+  {
+    "id": 132,
+    "name": "Pedri",
+    "rating": 91,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "CM",
+    "club": "FC Barcelona",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 78,
+      "SHO": 78,
+      "PAS": 90,
+      "DRI": 92,
+      "DEF": 79,
+      "PHY": 77
+    },
+    "image": "fifa_cards/Pedri (91 Team of the week).png",
+    "futgg_url": "https://www.fut.gg/players/251854-pedri/27-84137934/"
+  },
+  {
+    "id": 133,
+    "name": "Pedri",
+    "rating": 91,
+    "version": "UEFA Champions League RTTK",
+    "category": "особые",
+    "position": "CM",
+    "club": "FC Barcelona",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 80,
+      "SHO": 81,
+      "PAS": 91,
+      "DRI": 92,
+      "DEF": 82,
+      "PHY": 80
+    },
+    "image": "fifa_cards/Pedri.png",
+    "futgg_url": "https://www.fut.gg/players/251854-pedri/27-50583502/"
+  },
+  {
+    "id": 134,
+    "name": "Pelé",
+    "rating": 95,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 93,
+      "SHO": 94,
+      "PAS": 91,
+      "DRI": 94,
+      "DEF": 58,
+      "PHY": 74
+    },
+    "image": "fifa_cards/Pelé.png",
+    "futgg_url": "https://www.fut.gg/players/237067-pele/27-237067/"
+  },
+  {
+    "id": 135,
+    "name": "Pepe",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CB",
+    "club": "ICON",
+    "nation": "Portugal",
+    "stats": {
+      "PAC": 78,
+      "SHO": 51,
+      "PAS": 61,
+      "DRI": 65,
+      "DEF": 90,
+      "PHY": 89
+    },
+    "image": "fifa_cards/Pepe.png",
+    "futgg_url": "https://www.fut.gg/players/120533-pepe/27-120533/"
+  },
+  {
+    "id": 136,
+    "name": "Andrea Pirlo",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "Italy",
+    "stats": {
+      "PAC": 75,
+      "SHO": 79,
+      "PAS": 93,
+      "DRI": 89,
+      "DEF": 69,
+      "PHY": 68
+    },
+    "image": "fifa_cards/Pirlo (90 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/7763-andrea-pirlo/27-7763/"
+  },
+  {
+    "id": 137,
+    "name": "Andrea Pirlo",
+    "rating": 90,
+    "version": "Champion International Icon",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "Italy",
+    "stats": {
+      "PAC": 80,
+      "SHO": 82,
+      "PAS": 91,
+      "DRI": 90,
+      "DEF": 75,
+      "PHY": 71
+    },
+    "image": "fifa_cards/Pirlo.png",
+    "futgg_url": "https://www.fut.gg/players/7763-andrea-pirlo/27-67116627/"
+  },
+  {
+    "id": 138,
+    "name": "Pubill",
+    "rating": 89,
+    "version": "Future Stars",
+    "category": "особые",
+    "position": "CB",
+    "club": "Atlético de Madrid",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 83,
+      "SHO": 64,
+      "PAS": 77,
+      "DRI": 76,
+      "DEF": 89,
+      "PHY": 87
+    },
+    "image": "fifa_cards/Pubill.png",
+    "futgg_url": "https://www.fut.gg/players/266039-pubill/27-50597687/"
+  },
+  {
+    "id": 139,
+    "name": "Ferenc Puskás",
+    "rating": 92,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Hungary",
+    "stats": {
+      "PAC": 90,
+      "SHO": 94,
+      "PAS": 89,
+      "DRI": 91,
+      "DEF": 45,
+      "PHY": 74
+    },
+    "image": "fifa_cards/Puskás.png",
+    "futgg_url": "https://www.fut.gg/players/254642-ferenc-puskas/27-254642/"
+  },
+  {
+    "id": 140,
+    "name": "Raphinha",
+    "rating": 89,
+    "version": "POTM LaLiga EA Sports",
+    "category": "особые",
+    "position": "ST",
+    "club": "FC Barcelona",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 92,
+      "SHO": 87,
+      "PAS": 86,
+      "DRI": 88,
+      "DEF": 55,
+      "PHY": 77
+    },
+    "image": "fifa_cards/Raphinha (89 POTM LaLiga EA Sports).png",
+    "futgg_url": "https://www.fut.gg/players/233419-raphinha/27-84119499/"
+  },
+  {
+    "id": 141,
+    "name": "Raphinha",
+    "rating": 89,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "ST",
+    "club": "FC Barcelona",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 92,
+      "SHO": 87,
+      "PAS": 87,
+      "DRI": 88,
+      "DEF": 56,
+      "PHY": 78
+    },
+    "image": "fifa_cards/Raphinha (89 Team of the week).png",
+    "futgg_url": "https://www.fut.gg/players/233419-raphinha/27-50565067/"
+  },
+  {
+    "id": 142,
+    "name": "Raphinha",
+    "rating": 90,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "ST",
+    "club": "FC Barcelona",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 93,
+      "SHO": 88,
+      "PAS": 89,
+      "DRI": 89,
+      "DEF": 57,
+      "PHY": 80
+    },
+    "image": "fifa_cards/Raphinha (90 Team of the week).png",
+    "futgg_url": "https://www.fut.gg/players/233419-raphinha/27-134451147/"
+  },
+  {
+    "id": 143,
+    "name": "Raphinha",
+    "rating": 90,
+    "version": "Ultimate Scream",
+    "category": "особые",
+    "position": "CAM",
+    "club": "FC Barcelona",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 93,
+      "SHO": 88,
+      "PAS": 90,
+      "DRI": 89,
+      "DEF": 57,
+      "PHY": 79
+    },
+    "image": "fifa_cards/Raphinha.png",
+    "futgg_url": "https://www.fut.gg/players/233419-raphinha/27-100896715/"
+  },
+  {
+    "id": 144,
+    "name": "Rayan",
+    "rating": 90,
+    "version": "Future Stars",
+    "category": "особые",
+    "position": "RM",
+    "club": "AFC Bournemouth",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 91,
+      "SHO": 87,
+      "PAS": 84,
+      "DRI": 90,
+      "DEF": 45,
+      "PHY": 80
+    },
+    "image": "fifa_cards/Rayan.png",
+    "futgg_url": "https://www.fut.gg/players/83494-rayan-vitor-simplicio-rocha-rayan/27-50415142/"
+  },
+  {
+    "id": 145,
+    "name": "Raúl",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 86,
+      "SHO": 90,
+      "PAS": 80,
+      "DRI": 88,
+      "DEF": 45,
+      "PHY": 72
+    },
+    "image": "fifa_cards/Raúl.png",
+    "futgg_url": "https://www.fut.gg/players/45661-raul/27-45661/"
+  },
+  {
+    "id": 146,
+    "name": "Hege Riise",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "Norway",
+    "stats": {
+      "PAC": 83,
+      "SHO": 82,
+      "PAS": 88,
+      "DRI": 90,
+      "DEF": 78,
+      "PHY": 73
+    },
+    "image": "fifa_cards/Riise (90 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/84415-hege-riise/27-84415/"
+  },
+  {
+    "id": 147,
+    "name": "Hege Riise",
+    "rating": 90,
+    "version": "Champion International Icon",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "Norway",
+    "stats": {
+      "PAC": 85,
+      "SHO": 83,
+      "PAS": 90,
+      "DRI": 88,
+      "DEF": 78,
+      "PHY": 75
+    },
+    "image": "fifa_cards/Riise.png",
+    "futgg_url": "https://www.fut.gg/players/84415-hege-riise/27-67193279/"
+  },
+  {
+    "id": 148,
+    "name": "Rivaldo",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "LW",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 87,
+      "SHO": 88,
+      "PAS": 87,
+      "DRI": 91,
+      "DEF": 42,
+      "PHY": 75
+    },
+    "image": "fifa_cards/Rivaldo.png",
+    "futgg_url": "https://www.fut.gg/players/4231-rivaldo/27-4231/"
+  },
+  {
+    "id": 149,
+    "name": "Rivellino",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 87,
+      "SHO": 88,
+      "PAS": 90,
+      "DRI": 93,
+      "DEF": 46,
+      "PHY": 72
+    },
+    "image": "fifa_cards/Rivellino (90 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/191190-rivellino/27-191190/"
+  },
+  {
+    "id": 150,
+    "name": "Rivellino",
+    "rating": 91,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 88,
+      "SHO": 90,
+      "PAS": 92,
+      "DRI": 94,
+      "DEF": 47,
+      "PHY": 73
+    },
+    "image": "fifa_cards/Rivellino.png",
+    "futgg_url": "https://www.fut.gg/players/191190-rivellino/27-84077270/"
+  },
+  {
+    "id": 151,
+    "name": "Roberto Carlos",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "LB",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 91,
+      "SHO": 83,
+      "PAS": 83,
+      "DRI": 81,
+      "DEF": 85,
+      "PHY": 86
+    },
+    "image": "fifa_cards/Roberto Carlos.png",
+    "futgg_url": "https://www.fut.gg/players/238430-roberto-carlos/27-238430/"
+  },
+  {
+    "id": 152,
+    "name": "Rodri",
+    "rating": 90,
+    "version": "Rare",
+    "category": "золото",
+    "position": "CDM",
+    "club": "Manchester City",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 62,
+      "SHO": 78,
+      "PAS": 86,
+      "DRI": 81,
+      "DEF": 85,
+      "PHY": 81
+    },
+    "image": "fifa_cards/Rodri.png",
+    "futgg_url": "https://www.fut.gg/players/231866-rodri/27-231866/"
+  },
+  {
+    "id": 153,
+    "name": "Ronaldinho",
+    "rating": 93,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "LW",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 91,
+      "SHO": 89,
+      "PAS": 90,
+      "DRI": 95,
+      "DEF": 38,
+      "PHY": 80
+    },
+    "image": "fifa_cards/Ronaldinho.png",
+    "futgg_url": "https://www.fut.gg/players/28130-ronaldinho/27-28130/"
+  },
+  {
+    "id": 154,
+    "name": "Ronaldo",
+    "rating": 94,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 94,
+      "SHO": 94,
+      "PAS": 79,
+      "DRI": 94,
+      "DEF": 43,
+      "PHY": 75
+    },
+    "image": "fifa_cards/Ronaldo (94 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/37576-ronaldo/27-37576/"
+  },
+  {
+    "id": 155,
+    "name": "Ronaldo",
+    "rating": 95,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 95,
+      "SHO": 95,
+      "PAS": 80,
+      "DRI": 95,
+      "DEF": 44,
+      "PHY": 77
+    },
+    "image": "fifa_cards/Ronaldo.png",
+    "futgg_url": "https://www.fut.gg/players/37576-ronaldo/27-83923656/"
+  },
+  {
+    "id": 156,
+    "name": "Wayne Rooney",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "England",
+    "stats": {
+      "PAC": 89,
+      "SHO": 91,
+      "PAS": 84,
+      "DRI": 88,
+      "DEF": 59,
+      "PHY": 88
+    },
+    "image": "fifa_cards/Rooney (90 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/54050-wayne-rooney/27-54050/"
+  },
+  {
+    "id": 157,
+    "name": "Wayne Rooney",
+    "rating": 91,
+    "version": "PL Barclaysmen ICON",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "England",
+    "stats": {
+      "PAC": 90,
+      "SHO": 92,
+      "PAS": 86,
+      "DRI": 89,
+      "DEF": 60,
+      "PHY": 89
+    },
+    "image": "fifa_cards/Rooney.png",
+    "futgg_url": "https://www.fut.gg/players/54050-wayne-rooney/27-83940130/"
+  },
+  {
+    "id": 158,
+    "name": "Karl-Heinz Rummenigge",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Germany",
+    "stats": {
+      "PAC": 90,
+      "SHO": 91,
+      "PAS": 80,
+      "DRI": 92,
+      "DEF": 56,
+      "PHY": 78
+    },
+    "image": "fifa_cards/Rummenigge (90 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/243075-karl-heinz-rummenigge/27-243075/"
+  },
+  {
+    "id": 159,
+    "name": "Karl-Heinz Rummenigge",
+    "rating": 90,
+    "version": "Champion International Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Germany",
+    "stats": {
+      "PAC": 91,
+      "SHO": 89,
+      "PAS": 81,
+      "DRI": 91,
+      "DEF": 56,
+      "PHY": 81
+    },
+    "image": "fifa_cards/Rummenigge.png",
+    "futgg_url": "https://www.fut.gg/players/243075-karl-heinz-rummenigge/27-67351939/"
+  },
+  {
+    "id": 160,
+    "name": "Mohamed Salah",
+    "rating": 90,
+    "version": "Thunderstruck",
+    "category": "особые",
+    "position": "RM",
+    "club": "Trabzonspor",
+    "nation": "Egypt",
+    "stats": {
+      "PAC": 90,
+      "SHO": 87,
+      "PAS": 86,
+      "DRI": 90,
+      "DEF": 48,
+      "PHY": 78
+    },
+    "image": "fifa_cards/Salah.png",
+    "futgg_url": "https://www.fut.gg/players/209331-mohamed-salah/27-100872627/"
+  },
+  {
+    "id": 161,
+    "name": "Homare Sawa",
+    "rating": 91,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "Japan",
+    "stats": {
+      "PAC": 84,
+      "SHO": 87,
+      "PAS": 91,
+      "DRI": 91,
+      "DEF": 83,
+      "PHY": 76
+    },
+    "image": "fifa_cards/Sawa (91 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/227006-homare-sawa/27-227006/"
+  },
+  {
+    "id": 162,
+    "name": "Homare Sawa",
+    "rating": 92,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "Japan",
+    "stats": {
+      "PAC": 85,
+      "SHO": 88,
+      "PAS": 93,
+      "DRI": 92,
+      "DEF": 85,
+      "PHY": 77
+    },
+    "image": "fifa_cards/Sawa.png",
+    "futgg_url": "https://www.fut.gg/players/227006-homare-sawa/27-84113086/"
+  },
+  {
+    "id": 163,
+    "name": "Lotta Schelin",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Sweden",
+    "stats": {
+      "PAC": 91,
+      "SHO": 89,
+      "PAS": 82,
+      "DRI": 89,
+      "DEF": 46,
+      "PHY": 82
+    },
+    "image": "fifa_cards/Schelin.png",
+    "futgg_url": "https://www.fut.gg/players/226369-lotta-schelin/27-226369/"
+  },
+  {
+    "id": 164,
+    "name": "Caroline Seger",
+    "rating": 90,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "Sweden",
+    "stats": {
+      "PAC": 78,
+      "SHO": 79,
+      "PAS": 90,
+      "DRI": 86,
+      "DEF": 85,
+      "PHY": 80
+    },
+    "image": "fifa_cards/Seger (90 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/226975-caroline-seger/27-226975/"
+  },
+  {
+    "id": 165,
+    "name": "Caroline Seger",
+    "rating": 92,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "Sweden",
+    "stats": {
+      "PAC": 83,
+      "SHO": 84,
+      "PAS": 92,
+      "DRI": 88,
+      "DEF": 86,
+      "PHY": 84
+    },
+    "image": "fifa_cards/Seger.png",
+    "futgg_url": "https://www.fut.gg/players/226975-caroline-seger/27-84113055/"
+  },
+  {
+    "id": 166,
+    "name": "Khadija Shaw",
+    "rating": 90,
+    "version": "Rare",
+    "category": "золото",
+    "position": "ST",
+    "club": "Manchester City",
+    "nation": "Jamaica",
+    "stats": {
+      "PAC": 79,
+      "SHO": 90,
+      "PAS": 71,
+      "DRI": 81,
+      "DEF": 42,
+      "PHY": 88
+    },
+    "image": "fifa_cards/Shaw (90 Rare).png",
+    "futgg_url": "https://www.fut.gg/players/246219-khadija-shaw/27-246219/"
+  },
+  {
+    "id": 167,
+    "name": "Khadija Shaw",
+    "rating": 91,
+    "version": "Team of the week",
+    "category": "особые",
+    "position": "ST",
+    "club": "Manchester City",
+    "nation": "Jamaica",
+    "stats": {
+      "PAC": 84,
+      "SHO": 91,
+      "PAS": 75,
+      "DRI": 86,
+      "DEF": 43,
+      "PHY": 89
+    },
+    "image": "fifa_cards/Shaw.png",
+    "futgg_url": "https://www.fut.gg/players/246219-khadija-shaw/27-50577867/"
+  },
+  {
+    "id": 168,
+    "name": "Alan Shearer",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "England",
+    "stats": {
+      "PAC": 82,
+      "SHO": 91,
+      "PAS": 76,
+      "DRI": 81,
+      "DEF": 49,
+      "PHY": 86
+    },
+    "image": "fifa_cards/Shearer.png",
+    "futgg_url": "https://www.fut.gg/players/51-alan-shearer/27-51/"
+  },
+  {
+    "id": 169,
+    "name": "Andriy Shevchenko",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Ukraine",
+    "stats": {
+      "PAC": 87,
+      "SHO": 90,
+      "PAS": 72,
+      "DRI": 86,
+      "DEF": 35,
+      "PHY": 75
+    },
+    "image": "fifa_cards/Shevchenko.png",
+    "futgg_url": "https://www.fut.gg/players/13128-andriy-shevchenko/27-13128/"
+  },
+  {
+    "id": 170,
+    "name": "Christine Sinclair",
+    "rating": 91,
+    "version": "Champion International Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Canada",
+    "stats": {
+      "PAC": 85,
+      "SHO": 90,
+      "PAS": 84,
+      "DRI": 92,
+      "DEF": 57,
+      "PHY": 86
+    },
+    "image": "fifa_cards/Sinclair (91 Champion International Icon).png",
+    "futgg_url": "https://www.fut.gg/players/226359-christine-sinclair/27-67335223/"
+  },
+  {
+    "id": 171,
+    "name": "Christine Sinclair",
+    "rating": 92,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Canada",
+    "stats": {
+      "PAC": 83,
+      "SHO": 93,
+      "PAS": 86,
+      "DRI": 90,
+      "DEF": 54,
+      "PHY": 85
+    },
+    "image": "fifa_cards/Sinclair.png",
+    "futgg_url": "https://www.fut.gg/players/226359-christine-sinclair/27-226359/"
+  },
+  {
+    "id": 172,
+    "name": "Daniel Sturridge",
+    "rating": 89,
+    "version": "PL Barclaysmen Hero",
+    "category": "особые",
+    "position": "ST",
+    "club": "HERO",
+    "nation": "England",
+    "stats": {
+      "PAC": 92,
+      "SHO": 89,
+      "PAS": 74,
+      "DRI": 89,
+      "DEF": 32,
+      "PHY": 77
+    },
+    "image": "fifa_cards/Sturridge.png",
+    "futgg_url": "https://www.fut.gg/players/171833-daniel-sturridge/27-67280697/"
+  },
+  {
+    "id": 173,
+    "name": "Hugo Sánchez",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Mexico",
+    "stats": {
+      "PAC": 89,
+      "SHO": 90,
+      "PAS": 78,
+      "DRI": 89,
+      "DEF": 41,
+      "PHY": 73
+    },
+    "image": "fifa_cards/Sánchez.png",
+    "futgg_url": "https://www.fut.gg/players/166149-hugo-sanchez/27-166149/"
+  },
+  {
+    "id": 174,
+    "name": "Sócrates",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 82,
+      "SHO": 88,
+      "PAS": 89,
+      "DRI": 89,
+      "DEF": 43,
+      "PHY": 82
+    },
+    "image": "fifa_cards/Sócrates (89 Base Icon).png",
+    "futgg_url": "https://www.fut.gg/players/190046-socrates/27-190046/"
+  },
+  {
+    "id": 175,
+    "name": "Sócrates",
+    "rating": 91,
+    "version": "Thunderstruck ICON",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 86,
+      "SHO": 89,
+      "PAS": 90,
+      "DRI": 92,
+      "DEF": 50,
+      "PHY": 84
+    },
+    "image": "fifa_cards/Sócrates.png",
+    "futgg_url": "https://www.fut.gg/players/190046-socrates/27-84076126/"
+  },
+  {
+    "id": 176,
+    "name": "Lilian Thuram",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "RB",
+    "club": "ICON",
+    "nation": "France",
+    "stats": {
+      "PAC": 88,
+      "SHO": 58,
+      "PAS": 76,
+      "DRI": 75,
+      "DEF": 90,
+      "PHY": 90
+    },
+    "image": "fifa_cards/Thuram.png",
+    "futgg_url": "https://www.fut.gg/players/1615-lilian-thuram/27-1615/"
+  },
+  {
+    "id": 177,
+    "name": "Yaya Touré",
+    "rating": 89,
+    "version": "Champion International Icon",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "Ivory Coast",
+    "stats": {
+      "PAC": 80,
+      "SHO": 87,
+      "PAS": 90,
+      "DRI": 82,
+      "DEF": 82,
+      "PHY": 91
+    },
+    "image": "fifa_cards/Touré (89 Champion International Icon).png",
+    "futgg_url": "https://www.fut.gg/players/20289-yaya-toure/27-67129153/"
+  },
+  {
+    "id": 178,
+    "name": "Yaya Touré",
+    "rating": 90,
+    "version": "PL Barclaysmen ICON",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "Ivory Coast",
+    "stats": {
+      "PAC": 82,
+      "SHO": 88,
+      "PAS": 91,
+      "DRI": 85,
+      "DEF": 83,
+      "PHY": 92
+    },
+    "image": "fifa_cards/Touré.png",
+    "futgg_url": "https://www.fut.gg/players/20289-yaya-toure/27-117460801/"
+  },
+  {
+    "id": 179,
+    "name": "Carlos Tévez",
+    "rating": 89,
+    "version": "PL Barclaysmen Hero",
+    "category": "особые",
+    "position": "ST",
+    "club": "HERO",
+    "nation": "Argentina",
+    "stats": {
+      "PAC": 86,
+      "SHO": 90,
+      "PAS": 81,
+      "DRI": 87,
+      "DEF": 47,
+      "PHY": 90
+    },
+    "image": "fifa_cards/Tévez.png",
+    "futgg_url": "https://www.fut.gg/players/274966-carlos-tevez/27-84161046/"
+  },
+  {
+    "id": 180,
+    "name": "Dayot Upamecano",
+    "rating": 89,
+    "version": "Destined for Glory",
+    "category": "особые",
+    "position": "CB",
+    "club": "FC Bayern München",
+    "nation": "France",
+    "stats": {
+      "PAC": 82,
+      "SHO": 47,
+      "PAS": 67,
+      "DRI": 77,
+      "DEF": 89,
+      "PHY": 85
+    },
+    "image": "fifa_cards/Upamecano.png",
+    "futgg_url": "https://www.fut.gg/players/229558-dayot-upamecano/27-50561206/"
+  },
+  {
+    "id": 181,
+    "name": "Raphaël Varane",
+    "rating": 90,
+    "version": "Champion International Icon",
+    "category": "иконы",
+    "position": "CB",
+    "club": "ICON",
+    "nation": "France",
+    "stats": {
+      "PAC": 82,
+      "SHO": 51,
+      "PAS": 68,
+      "DRI": 76,
+      "DEF": 90,
+      "PHY": 84
+    },
+    "image": "fifa_cards/Varane.png",
+    "futgg_url": "https://www.fut.gg/players/201535-raphael-varane/27-67310399/"
+  },
+  {
+    "id": 182,
+    "name": "Gianluca Vialli",
+    "rating": 89,
+    "version": "Base Hero",
+    "category": "особые",
+    "position": "ST",
+    "club": "HERO",
+    "nation": "Italy",
+    "stats": {
+      "PAC": 86,
+      "SHO": 89,
+      "PAS": 72,
+      "DRI": 83,
+      "DEF": 42,
+      "PHY": 79
+    },
+    "image": "fifa_cards/Vialli.png",
+    "futgg_url": "https://www.fut.gg/players/233700-gianluca-vialli/27-233700/"
+  },
+  {
+    "id": 183,
+    "name": "Vicky López",
+    "rating": 90,
+    "version": "Future Stars",
+    "category": "особые",
+    "position": "RW",
+    "club": "FC Barcelona",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 90,
+      "SHO": 86,
+      "PAS": 87,
+      "DRI": 91,
+      "DEF": 53,
+      "PHY": 66
+    },
+    "image": "fifa_cards/Vicky López.png",
+    "futgg_url": "https://www.fut.gg/players/271446-vicky-lopez/27-50603094/"
+  },
+  {
+    "id": 184,
+    "name": "Vini Jr.",
+    "rating": 90,
+    "version": "Thunderstruck",
+    "category": "особые",
+    "position": "LW",
+    "club": "Real Madrid",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 94,
+      "SHO": 87,
+      "PAS": 81,
+      "DRI": 93,
+      "DEF": 32,
+      "PHY": 72
+    },
+    "image": "fifa_cards/Vini Jr.png",
+    "futgg_url": "https://www.fut.gg/players/238794-vinicius-jr/27-50570442/"
+  },
+  {
+    "id": 185,
+    "name": "Vitinha",
+    "rating": 90,
+    "version": "Rare",
+    "category": "золото",
+    "position": "CM",
+    "club": "PSG",
+    "nation": "Portugal",
+    "stats": {
+      "PAC": 72,
+      "SHO": 81,
+      "PAS": 88,
+      "DRI": 91,
+      "DEF": 75,
+      "PHY": 70
+    },
+    "image": "fifa_cards/Vitinha (90 Rare).png",
+    "futgg_url": "https://www.fut.gg/players/255253-vitinha/27-255253/"
+  },
+  {
+    "id": 186,
+    "name": "Vitinha",
+    "rating": 92,
+    "version": "Thunderstruck",
+    "category": "особые",
+    "position": "CM",
+    "club": "PSG",
+    "nation": "Portugal",
+    "stats": {
+      "PAC": 84,
+      "SHO": 85,
+      "PAS": 91,
+      "DRI": 93,
+      "DEF": 82,
+      "PHY": 82
+    },
+    "image": "fifa_cards/Vitinha.png",
+    "futgg_url": "https://www.fut.gg/players/255253-vitinha/27-50586901/"
+  },
+  {
+    "id": 187,
+    "name": "Theo Walcott",
+    "rating": 90,
+    "version": "Hall of FUT: Unleashed",
+    "category": "особые",
+    "position": "RW",
+    "club": "HALL OF FUT",
+    "nation": "England",
+    "stats": {
+      "PAC": 98,
+      "SHO": 86,
+      "PAS": 80,
+      "DRI": 90,
+      "DEF": 44,
+      "PHY": 70
+    },
+    "image": "fifa_cards/Walcott.png",
+    "futgg_url": "https://www.fut.gg/players/164859-theo-walcott/27-50496507/"
+  },
+  {
+    "id": 188,
+    "name": "Xavi",
+    "rating": 91,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CM",
+    "club": "ICON",
+    "nation": "Spain",
+    "stats": {
+      "PAC": 80,
+      "SHO": 78,
+      "PAS": 92,
+      "DRI": 91,
+      "DEF": 69,
+      "PHY": 70
+    },
+    "image": "fifa_cards/Xavi.png",
+    "futgg_url": "https://www.fut.gg/players/10535-xavi/27-10535/"
+  },
+  {
+    "id": 189,
+    "name": "Kenan Yıldız",
+    "rating": 90,
+    "version": "Thunderstruck",
+    "category": "особые",
+    "position": "CAM",
+    "club": "Juventus FC",
+    "nation": "Türkiye",
+    "stats": {
+      "PAC": 91,
+      "SHO": 87,
+      "PAS": 85,
+      "DRI": 90,
+      "DEF": 66,
+      "PHY": 77
+    },
+    "image": "fifa_cards/Yıldız.png",
+    "futgg_url": "https://www.fut.gg/players/277954-kenan-yildiz/27-50609602/"
+  },
+  {
+    "id": 190,
+    "name": "Javier Zanetti",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "RB",
+    "club": "ICON",
+    "nation": "Argentina",
+    "stats": {
+      "PAC": 83,
+      "SHO": 60,
+      "PAS": 85,
+      "DRI": 81,
+      "DEF": 86,
+      "PHY": 83
+    },
+    "image": "fifa_cards/Zanetti.png",
+    "futgg_url": "https://www.fut.gg/players/1041-javier-zanetti/27-1041/"
+  },
+  {
+    "id": 191,
+    "name": "Zico",
+    "rating": 91,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "Brazil",
+    "stats": {
+      "PAC": 89,
+      "SHO": 92,
+      "PAS": 91,
+      "DRI": 91,
+      "DEF": 62,
+      "PHY": 71
+    },
+    "image": "fifa_cards/Zico.png",
+    "futgg_url": "https://www.fut.gg/players/166691-zico/27-166691/"
+  },
+  {
+    "id": 192,
+    "name": "Zinedine Zidane",
+    "rating": 91,
+    "version": "Champion International Icon",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "France",
+    "stats": {
+      "PAC": 85,
+      "SHO": 89,
+      "PAS": 92,
+      "DRI": 91,
+      "DEF": 78,
+      "PHY": 86
+    },
+    "image": "fifa_cards/Zidane (91 Champion International Icon).png",
+    "futgg_url": "https://www.fut.gg/players/1397-zinedine-zidane/27-67110261/"
+  },
+  {
+    "id": 193,
+    "name": "Zinedine Zidane",
+    "rating": 94,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "CAM",
+    "club": "ICON",
+    "nation": "France",
+    "stats": {
+      "PAC": 83,
+      "SHO": 90,
+      "PAS": 94,
+      "DRI": 94,
+      "DEF": 73,
+      "PHY": 84
+    },
+    "image": "fifa_cards/Zidane.png",
+    "futgg_url": "https://www.fut.gg/players/1397-zinedine-zidane/27-1397/"
+  },
+  {
+    "id": 194,
+    "name": "Gianfranco Zola",
+    "rating": 89,
+    "version": "Ultimate Scream Hero",
+    "category": "особые",
+    "position": "ST",
+    "club": "HERO",
+    "nation": "Italy",
+    "stats": {
+      "PAC": 88,
+      "SHO": 89,
+      "PAS": 87,
+      "DRI": 90,
+      "DEF": 42,
+      "PHY": 67
+    },
+    "image": "fifa_cards/Zola.png",
+    "futgg_url": "https://www.fut.gg/players/1201-gianfranco-zola/27-83887281/"
+  },
+  {
+    "id": 195,
+    "name": "Frenkie de Jong",
+    "rating": 91,
+    "version": "Thunderstruck",
+    "category": "особые",
+    "position": "CM",
+    "club": "FC Barcelona",
+    "nation": "Netherlands",
+    "stats": {
+      "PAC": 83,
+      "SHO": 82,
+      "PAS": 92,
+      "DRI": 91,
+      "DEF": 86,
+      "PHY": 87
+    },
+    "image": "fifa_cards/de Jong.png",
+    "futgg_url": "https://www.fut.gg/players/228702-frenkie-de-jong/27-50560350/"
+  },
+  {
+    "id": 196,
+    "name": "Marco van Basten",
+    "rating": 91,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Netherlands",
+    "stats": {
+      "PAC": 85,
+      "SHO": 93,
+      "PAS": 76,
+      "DRI": 89,
+      "DEF": 37,
+      "PHY": 74
+    },
+    "image": "fifa_cards/van Basten.png",
+    "futgg_url": "https://www.fut.gg/players/192181-marco-van-basten/27-192181/"
+  },
+  {
+    "id": 197,
+    "name": "Virgil van Dijk",
+    "rating": 90,
+    "version": "Thunderstruck",
+    "category": "особые",
+    "position": "CB",
+    "club": "Liverpool",
+    "nation": "Netherlands",
+    "stats": {
+      "PAC": 80,
+      "SHO": 62,
+      "PAS": 78,
+      "DRI": 78,
+      "DEF": 91,
+      "PHY": 90
+    },
+    "image": "fifa_cards/van Dijk.png",
+    "futgg_url": "https://www.fut.gg/players/203376-virgil-van-dijk/27-50535024/"
+  },
+  {
+    "id": 198,
+    "name": "Ruud van Nistelrooy",
+    "rating": 89,
+    "version": "Base Icon",
+    "category": "иконы",
+    "position": "ST",
+    "club": "ICON",
+    "nation": "Netherlands",
+    "stats": {
+      "PAC": 84,
+      "SHO": 89,
+      "PAS": 71,
+      "DRI": 84,
+      "DEF": 38,
+      "PHY": 80
+    },
+    "image": "fifa_cards/van Nistelrooy.png",
+    "futgg_url": "https://www.fut.gg/players/10264-ruud-van-nistelrooy/27-10264/"
+  },
+  {
+    "id": 199,
+    "name": "Edwin van der Sar",
+    "rating": 89,
+    "version": "PL Barclaysmen ICON",
+    "category": "иконы",
+    "position": "GK",
+    "club": "ICON",
+    "nation": "Netherlands",
+    "stats": {
+      "DIV": 86,
+      "HAN": 89,
+      "KIC": 82,
+      "REF": 89,
+      "SPD": 55,
+      "POS": 93
+    },
+    "image": "fifa_cards/van der Sar.png",
+    "futgg_url": "https://www.fut.gg/players/51539-edwin-van-der-sar/27-83937619/"
+  },
+  {
+    "id": 200,
+    "name": "Celia Šašić",
+    "rating": 89,
+    "version": "Base Hero",
+    "category": "особые",
+    "position": "ST",
+    "club": "HERO",
+    "nation": "Germany",
+    "stats": {
+      "PAC": 82,
+      "SHO": 89,
+      "PAS": 76,
+      "DRI": 84,
+      "DEF": 49,
+      "PHY": 85
+    },
+    "image": "fifa_cards/Šašić.png",
+    "futgg_url": "https://www.fut.gg/players/226306-celia-sasic/27-226306/"
+  }
+]

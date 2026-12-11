@@ -111,6 +111,113 @@
 
   @keyframes rise { to { opacity: 1; transform: none; } }
 
+  /* ---------- Переход между экранами (как в барбершопе) ---------- */
+  .screen { transition: transform .55s var(--ease), opacity .45s var(--ease); }
+  .screen.off { opacity: 0; pointer-events: none; }
+  #home.off { transform: translateX(-24%) scale(.98); }
+  #pack.off { transform: translateX(24%); }
+
+  /* ---------- Экран пака ---------- */
+  #pack { padding-bottom: calc(20px + env(safe-area-inset-bottom)); overflow: hidden; }
+  .topbar { display: flex; align-items: center; gap: 12px; position: relative; z-index: 5; }
+  .back { width: 40px; height: 40px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); color: var(--gold); display: grid; place-items: center; }
+  .topbar h2 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.01em; flex: 1; }
+  .pill { padding: 7px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 13px; color: var(--hint); white-space: nowrap; }
+  .pill b { color: var(--gold); font-size: 15px; display: inline-block; }
+  .pill b.bump { animation: bump .5s var(--ease); }
+  @keyframes bump { 40% { transform: scale(1.6); color: var(--gold-hi); } }
+
+  .stage { position: relative; flex: 1; display: grid; place-items: center; min-height: 0; user-select: none; -webkit-user-select: none; }
+  .hint { min-height: 20px; text-align: center; font-size: 14px; color: var(--hint); letter-spacing: .02em; transition: opacity .3s; position: relative; z-index: 5; }
+  .hint.blink { animation: blink 1.8s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+
+  /* Запечатанный пак: две половинки одного рисунка, разрез по зигзагу */
+  .pack-box { position: relative; width: min(52vw, 220px); aspect-ratio: 200 / 300; cursor: pointer; animation: sway 2.8s ease-in-out infinite; }
+  .pack-box::before {
+    content: ""; position: absolute; inset: -30%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 175, 106, .35), transparent 62%);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  .pack-box svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .55)); }
+  .pack-box .top { clip-path: polygon(0 0, 100% 0, 100.0% 22%, 92.86% 25.5%, 85.71% 22%, 78.57% 25.5%, 71.43% 22%, 64.29% 25.5%, 57.14% 22%, 50.0% 25.5%, 42.86% 22%, 35.71% 25.5%, 28.57% 22%, 21.43% 25.5%, 14.29% 22%, 7.14% 25.5%, 0.0% 22%); }
+  .pack-box .bot { clip-path: polygon(0.0% 22%, 7.14% 25.5%, 14.29% 22%, 21.43% 25.5%, 28.57% 22%, 35.71% 25.5%, 42.86% 22%, 50.0% 25.5%, 57.14% 22%, 64.29% 25.5%, 71.43% 22%, 78.57% 25.5%, 85.71% 22%, 92.86% 25.5%, 100.0% 22%, 100% 100%, 0 100%); }
+  @keyframes sway { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-8px); } }
+  .pack-box.charging { animation: charge .12s linear infinite; }
+  .pack-box.charging::before { animation: none; transform: scale(1.25); opacity: 1; transition: transform .6s; }
+  @keyframes charge { 0% { transform: translate(-2px, 1px) rotate(-1deg); } 50% { transform: translate(2px, -1px) rotate(1deg); } 100% { transform: translate(-2px, 1px) rotate(-1deg); } }
+  .pack-box.torn { animation: none; pointer-events: none; }
+  .pack-box.torn::before { opacity: 0; transition: opacity .3s; }
+  .pack-box.torn .top { animation: tear-top .7s cubic-bezier(.3, .6, .4, 1) forwards; }
+  .pack-box.torn .bot { animation: tear-bot .8s cubic-bezier(.5, 0, .7, .4) .08s forwards; }
+  @keyframes tear-top { to { transform: translate(60px, -260px) rotate(32deg); opacity: 0; } }
+  @keyframes tear-bot { to { transform: translateY(70vh) rotate(-8deg); opacity: 0; } }
+
+  /* Вспышки */
+  .burst { position: absolute; left: 50%; top: 50%; width: 120vw; max-width: 600px; aspect-ratio: 1; border-radius: 50%; pointer-events: none; z-index: 1;
+    background: radial-gradient(circle, rgba(255, 240, 200, .95), rgba(240, 212, 154, .6) 18%, rgba(212, 175, 106, .18) 42%, transparent 66%);
+    transform: translate(-50%, -50%) scale(.1); opacity: 0; }
+  .burst.go { animation: burst .9s ease-out forwards; }
+  .burst.big.go { animation: burst 1.3s ease-out forwards; }
+  @keyframes burst { 15% { opacity: 1; } to { transform: translate(-50%, -50%) scale(1.5); opacity: 0; } }
+  .flash { position: fixed; inset: 0; pointer-events: none; z-index: 20; opacity: 0;
+    background: radial-gradient(circle at 50% 45%, #fff8e6, rgba(240, 212, 154, .85) 40%, rgba(212, 175, 106, .4)); }
+  .flash.go { animation: flash .9s ease-out forwards; }
+  @keyframes flash { 12% { opacity: .95; } to { opacity: 0; } }
+
+  /* Лучи за иконой */
+  .rays { position: absolute; left: 50%; top: 50%; width: 170vw; max-width: 820px; aspect-ratio: 1; pointer-events: none; z-index: 0;
+    background: repeating-conic-gradient(from 0deg, rgba(240, 212, 154, .22) 0 6deg, transparent 6deg 18deg);
+    -webkit-mask: radial-gradient(circle, #000 12%, transparent 62%); mask: radial-gradient(circle, #000 12%, transparent 62%);
+    transform: translate(-50%, -50%) scale(.4); opacity: 0; transition: opacity .6s, transform .9s var(--ease); }
+  .rays.on { opacity: 1; transform: translate(-50%, -50%) scale(1); animation: spin 14s linear infinite; }
+  @keyframes spin { from { rotate: 0deg; } to { rotate: 360deg; } }
+
+  /* Карточка: рубашка → переворот → лицо */
+  .card3d { position: absolute; left: 50%; top: 50%; width: min(60vw, 250px); aspect-ratio: 300 / 419; z-index: 2;
+    transform: translate(-50%, -50%); perspective: 1200px; animation: card-in .55s var(--ease) both; }
+  @keyframes card-in { from { transform: translate(-50%, 70vh) scale(.55) rotate(8deg); } }
+  .card3d.out { animation: card-out .45s ease-in forwards; }
+  @keyframes card-out { to { transform: translate(-170%, -50%) rotate(-14deg) scale(.8); opacity: 0; } }
+  .flip { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(180deg); }
+  .card3d.open .flip { transition: transform .7s cubic-bezier(.3, 1.3, .5, 1); transform: rotateY(0); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .face.front img { width: 100%; height: 100%; display: block; object-fit: contain; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .6)); }
+  .face.rear { inset: 5% 6% 4%; transform: rotateY(180deg); border-radius: 16px; display: grid; place-items: center;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(212, 175, 106, .25), transparent 55%),
+      repeating-linear-gradient(45deg, rgba(212, 175, 106, .06) 0 2px, transparent 2px 10px),
+      linear-gradient(160deg, #2a251d, #12100d);
+    border: 2px solid var(--gold); box-shadow: inset 0 0 0 6px #17140f, inset 0 0 0 7px var(--line), 0 18px 30px rgba(0, 0, 0, .5); }
+  .face.rear svg { width: 34%; height: auto; }
+  /* Иконе — ожидание перед переворотом: рубашка дрожит и светится */
+  @keyframes back-shake { 0%, 100% { transform: rotateY(180deg) translate(-2px, 1px) rotate(-1deg); } 50% { transform: rotateY(180deg) translate(2px, -1px) rotate(1deg); } }
+  .card3d.icon.suspense .face.rear { animation: back-shake .1s linear infinite; box-shadow: 0 0 40px 8px rgba(240, 212, 154, .55), inset 0 0 0 6px #17140f; }
+  .card3d.icon.open .face.front img { animation: icon-glow 1.8s ease-in-out infinite .7s; }
+  @keyframes icon-glow { 50% { filter: drop-shadow(0 0 22px rgba(255, 226, 160, .85)) drop-shadow(0 18px 26px rgba(0, 0, 0, .6)); } }
+  .card3d.special.open .face.front img { filter: drop-shadow(0 0 14px rgba(212, 175, 106, .45)) drop-shadow(0 18px 26px rgba(0, 0, 0, .6)); }
+
+  .caption { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; z-index: 3; opacity: 0; transition: opacity .4s .5s; }
+  .caption.on { opacity: 1; }
+  .caption .cat { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #17130b; background: var(--gold); }
+  .caption .cat.icon { background: linear-gradient(135deg, #fff3cf, var(--gold-hi) 40%, var(--gold)); box-shadow: 0 0 18px rgba(240, 212, 154, .7); }
+  .caption .cat.gold { background: transparent; color: var(--gold); border: 1px solid var(--line); }
+  .caption .nm { margin-top: 6px; font-size: 15px; font-weight: 600; }
+
+  .dots { display: flex; justify-content: center; gap: 8px; margin: 14px 0 0; position: relative; z-index: 5; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--gold); transition: background .3s, transform .3s; }
+  .dots i.on { background: var(--gold); transform: scale(1.15); }
+  .dots.hide { visibility: hidden; }
+
+  /* Итог: все 5 карточек */
+  .summary { position: absolute; inset: 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 10px; padding: 0 2px; z-index: 2; }
+  .summary .sc { width: calc((100% - 20px) / 3); max-width: 150px; opacity: 0; transform: translateY(24px) scale(.9); animation: rise .6s var(--ease) forwards; }
+  .summary .sc img { width: 100%; display: block; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .5)); }
+  .summary .sc.icon img { filter: drop-shadow(0 0 12px rgba(240, 212, 154, .6)) drop-shadow(0 10px 16px rgba(0, 0, 0, .5)); }
+  .pack-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; position: relative; z-index: 5; }
+  .pack-actions[hidden] { display: none; }
+
+
   /* entrance */
   .in { opacity: 0; transform: translateY(16px); animation: rise .8s var(--ease) forwards; }
   .d1 { animation-delay: .08s; } .d2 { animation-delay: .16s; } .d3 { animation-delay: .24s; } .d4 { animation-delay: .32s; } .d5 { animation-delay: .44s; }
@@ -122,10 +229,51 @@
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .in { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .in, .summary .sc { animation: none !important; opacity: 1; transform: none; } .emblem svg, .emblem .glow, .btn-gold::after { animation: none !important; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6dfa8"/><stop offset=".35" stop-color="#d4af6a"/>
+      <stop offset=".6" stop-color="#b8904a"/><stop offset="1" stop-color="#7d5f2b"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26221c"/><stop offset="1" stop-color="#14120f"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0d49a"/><stop offset=".5" stop-color="#d4af6a"/><stop offset="1" stop-color="#a8823f"/>
+    </linearGradient>
+    <symbol id="ball" viewBox="0 0 48 48">
+      <g fill="none" stroke="url(#gold2)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="24" r="20"/>
+        <path d="M24 16.5 31.1 21.7 28.4 30.1H19.6L16.9 21.7Z"/>
+        <path d="M24 16.5V6.5M31.1 21.7 40.6 18.6M28.4 30.1 34.3 38.2M19.6 30.1 13.7 38.2M16.9 21.7 7.4 18.6"/>
+      </g>
+    </symbol>
+    <symbol id="pack-art" viewBox="0 0 200 300">
+      <path d="M14 22V8L21.2 14L28.3 8L35.5 14L42.7 8L49.8 14L57.0 8L64.2 14L71.3 8L78.5 14L85.7 8L92.8 14L100.0 8L107.2 14L114.3 8L121.5 14L128.7 8L135.8 14L143.0 8L150.2 14L157.3 8L164.5 14L171.7 8L178.8 14L186.0 8V22Z" fill="url(#foil)"/>
+      <path d="M14 278V292L21.2 286L28.3 292L35.5 286L42.7 292L49.8 286L57.0 292L64.2 286L71.3 292L78.5 286L85.7 292L92.8 286L100.0 292L107.2 286L114.3 292L121.5 286L128.7 292L135.8 286L143.0 292L150.2 286L157.3 292L164.5 286L171.7 292L178.8 286L186.0 292V278Z" fill="url(#foil)"/>
+      <rect x="14" y="22" width="172" height="256" fill="url(#foil)"/>
+      <rect x="26" y="44" width="148" height="212" rx="10" fill="url(#dark)" stroke="#f0d49a" stroke-opacity=".5"/>
+      <g fill="none" stroke="#d4af6a" stroke-opacity=".28" stroke-width="1.2">
+        <circle cx="100" cy="150" r="34"/><path d="M26 150h148"/>
+        <path d="M70 44v22h60V44M70 256v-22h60v22"/>
+      </g>
+      <g transform="translate(100 140)">
+        <circle r="30" fill="url(#foil)"/>
+        <path d="M0-11 10.5-3.4 6.5 8.9h-13L-10.5-3.4Z" fill="#17130b"/>
+        <g stroke="#17130b" stroke-width="2.2" stroke-linecap="round">
+          <path d="M0-11V-24M10.5-3.4 22.8-7.4M6.5 8.9l7.6 10.5M-6.5 8.9l-7.6 10.5M-10.5-3.4-22.8-7.4"/>
+        </g>
+      </g>
+      <text x="100" y="206" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-size="15" font-weight="800" letter-spacing="3" fill="#f0d49a">GOLD PACK</text>
+      <text x="100" y="226" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-size="9" letter-spacing="2.5" fill="#948c7e">CARD COLLECTOR</text>
+    </symbol>
+  </defs>
+</svg>
+
 <div class="app">
   <section class="screen" id="home">
     <div class="hero">
@@ -162,8 +310,35 @@
       <button class="btn btn-ghost" id="collection">Моя коллекция</button>
     </div>
   </section>
+
+  <!-- Экран 2: открытие пака -->
+  <section class="screen off" id="pack" aria-hidden="true">
+    <div class="topbar">
+      <button class="back" id="pack-back" aria-label="Назад">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <h2>Gold Pack</h2>
+      <div class="pill">Паков: <b id="pill-packs">0</b></div>
+    </div>
+    <div class="dots hide" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="stage" id="stage">
+      <div class="rays" id="rays"></div>
+      <div class="burst" id="burst"></div>
+      <div class="pack-box" id="pack-box" role="button" aria-label="Открыть пак">
+        <svg class="top" viewBox="0 0 200 300"><use href="#pack-art"/></svg>
+        <svg class="bot" viewBox="0 0 200 300"><use href="#pack-art"/></svg>
+      </div>
+      <div class="caption" id="caption"></div>
+    </div>
+    <p class="hint blink" id="hint">Нажми на пак, чтобы открыть</p>
+    <div class="pack-actions" id="pack-actions" hidden>
+      <button class="btn btn-gold" id="again">Открыть ещё</button>
+      <button class="btn btn-ghost" id="done">Готово</button>
+    </div>
+  </section>
 </div>
 
+<div class="flash" id="flash"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -218,11 +393,18 @@
     if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
     return many;
   }
-  $('f-packs').textContent = packs;
-  $('f-packs-label').textContent = plural(packs, 'пак', 'пака', 'паков');
-  $('f-cards').textContent = cards;
+  const state = { packs, cards };
+  function renderCounts(bump) {
+    $('f-packs').textContent = state.packs;
+    $('f-packs-label').textContent = plural(state.packs, 'пак', 'пака', 'паков');
+    $('f-cards').textContent = state.cards;
+    const pill = $('pill-packs');
+    pill.textContent = state.packs;
+    if (bump) { pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump'); }
+  }
+  renderCounts();
 
-  // ---------- Кнопки ----------
+  // ---------- Тосты ----------
   let toastTimer;
   function toast(text) {
     const t = $('toast');
@@ -231,7 +413,247 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
   }
-  $('open-pack').addEventListener('click', () => { haptic.tap('medium'); toast('⚽ Скоро появится'); });
+
+  // ---------- Сервер ----------
+  // Карточки выбирает только сервер (Supabase Edge Function), он же проверяет подпись Telegram.
+  const API = 'https://upoxfcoledclbznlnvfk.supabase.co/functions/v1/open_pack';
+  const demo = !inTelegram && params.has('demo');   // ?demo=1 — посмотреть анимацию в браузере, база не трогается
+
+  async function api(action) {
+    if (demo) return demoApi(action);
+    if (!inTelegram) throw Object.assign(new Error('no_telegram'), { code: 'no_telegram' });
+    const r = await fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ initData: tg.initData, action }),
+    });
+    const d = await r.json().catch(() => ({ error: 'server' }));
+    if (!r.ok || d.error) throw Object.assign(new Error(d.error || 'server'), { code: d.error || 'server' });
+    return d;
+  }
+
+  let demoCards;
+  async function demoApi(action) {
+    if (action === 'state') return { packs_left: state.packs, collection: state.cards };
+    if (state.packs <= 0) throw Object.assign(new Error('no_packs'), { code: 'no_packs' });
+    demoCards = demoCards || await (await fetch('cards.json')).json();
+    const pick = () => {
+      const r = Math.random();
+      const cat = r < 0.6 ? 'золото' : r < 0.9 ? 'особые' : 'иконы';
+      const pool = demoCards.filter((c) => c.category === cat);
+      return pool[Math.floor(Math.random() * pool.length)];
+    };
+    const forced = params.get('demo') === 'icon';   // ?demo=icon — третья карточка гарантированно икона
+    const list = [pick(), pick(), forced ? demoCards.find((c) => c.category === 'иконы') : pick(), pick(), pick()];
+    await new Promise((r) => setTimeout(r, 400));
+    return { packs_left: state.packs - 1, collection: state.cards + 5, cards: list };
+  }
+
+  const ERRORS = {
+    no_packs: 'Паки закончились',
+    no_user: 'Сначала зарегистрируйся в боте: /start',
+    bad_init_data: 'Перезапусти приложение из бота',
+    no_telegram: 'Открой приложение через бота в Telegram',
+  };
+
+  // ---------- Экраны ----------
+  function show(name) {
+    const toPack = name === 'pack';
+    $('home').classList.toggle('off', toPack);
+    $('pack').classList.toggle('off', !toPack);
+    $('home').setAttribute('aria-hidden', toPack);
+    $('pack').setAttribute('aria-hidden', !toPack);
+    if (inTelegram) toPack ? tg.BackButton.show() : tg.BackButton.hide();
+  }
+
+  // ---------- Открытие пака ----------
+  // phase: sealed → opening → reveal → summary
+  const stage = $('stage');
+  const packBox = $('pack-box');
+  let phase = 'sealed', pulled = [], shown = 0, busy = false;
+
+  const CAT_CLASS = { 'иконы': 'icon', 'особые': 'special', 'золото': 'gold' };
+  const CAT_LABEL = { 'иконы': 'Икона', 'особые': 'Особая', 'золото': 'Золото' };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const imgUrl = (c) => encodeURI(c.image);
+
+  function retrigger(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+  function resetPack() {
+    phase = 'sealed'; pulled = []; shown = 0; busy = false;
+    stage.querySelectorAll('.card3d, .summary').forEach((e) => e.remove());
+    packBox.className = 'pack-box';
+    packBox.style.display = '';
+    $('rays').classList.remove('on');
+    $('caption').classList.remove('on');
+    $('dots').classList.add('hide');
+    $('dots').querySelectorAll('i').forEach((d) => d.classList.remove('on'));
+    $('pack-actions').hidden = true;
+    setHint('Нажми на пак, чтобы открыть', true);
+  }
+
+  function setHint(text, blink) {
+    const h = $('hint');
+    h.textContent = text;
+    h.classList.toggle('blink', !!blink);
+  }
+
+  function preload(list) {
+    return Promise.all(list.map((c) => new Promise((res) => {
+      const im = new Image();
+      im.onload = im.onerror = res;
+      im.src = imgUrl(c);
+    })));
+  }
+
+  async function openPack() {
+    if (phase !== 'sealed' || busy) return;
+    busy = true; phase = 'opening';
+    haptic.tap('medium');
+    packBox.classList.add('charging');
+    setHint('Открываем…');
+
+    let result;
+    try {
+      [result] = await Promise.all([api('open'), wait(900)]);
+      await Promise.race([preload(result.cards), wait(4000)]);
+    } catch (e) {
+      packBox.classList.remove('charging');
+      phase = 'sealed'; busy = false;
+      setHint('Нажми на пак, чтобы открыть', true);
+      toast(ERRORS[e.code] || 'Не получилось открыть пак, попробуй ещё раз');
+      if (e.code === 'no_packs') { state.packs = 0; renderCounts(); setTimeout(() => show('home'), 900); }
+      return;
+    }
+
+    pulled = result.cards;
+    state.packs = result.packs_left;
+    state.cards = result.collection;
+    renderCounts(true);
+
+    // Разрыв
+    if (inTelegram) tg.HapticFeedback.notificationOccurred('success');
+    packBox.classList.remove('charging');
+    packBox.classList.add('torn');
+    retrigger($('burst'), 'go');
+    setHint('');
+    await wait(650);
+    packBox.style.display = 'none';
+    $('dots').classList.remove('hide');
+    phase = 'reveal';
+    busy = false;
+    revealNext();
+  }
+
+  async function revealNext() {
+    if (busy) return;
+    if (shown >= pulled.length) return showSummary();
+    busy = true;
+    const card = pulled[shown];
+    const cls = CAT_CLASS[card.category] || 'gold';
+    const isIcon = cls === 'icon';
+
+    // Предыдущая карточка уезжает
+    const prev = stage.querySelector('.card3d:not(.out)');
+    if (prev) { prev.classList.add('out'); setTimeout(() => prev.remove(), 500); }
+    $('caption').classList.remove('on');
+    $('rays').classList.remove('on');
+
+    const el = document.createElement('div');
+    el.className = `card3d ${cls}`;
+    el.innerHTML = '<div class="flip"><div class="face front"><img alt=""></div>'
+      + '<div class="face rear"><svg viewBox="0 0 48 48"><use href="#ball"/></svg></div></div>';
+    el.querySelector('img').src = imgUrl(card);
+    el.querySelector('img').alt = `${card.name}, ${card.rating}`;
+    stage.append(el);
+    $('dots').children[shown].classList.add('on');
+    shown++;
+    setHint('');
+
+    await wait(prev ? 520 : 560);
+    if (isIcon) {
+      el.classList.add('suspense');
+      haptic.tap('heavy');
+      await wait(900);
+      el.classList.remove('suspense');
+    }
+
+    // Переворот + вспышка
+    el.classList.add('open');
+    await wait(260);
+    $('burst').classList.toggle('big', isIcon);
+    retrigger($('burst'), 'go');
+    if (isIcon) {
+      retrigger($('flash'), 'go');
+      $('rays').classList.add('on');
+      if (inTelegram) tg.HapticFeedback.notificationOccurred('success');
+    } else {
+      haptic.tap(cls === 'special' ? 'medium' : 'light');
+    }
+
+    const cap = $('caption');
+    cap.innerHTML = '<span class="cat"></span><div class="nm"></div>';
+    cap.querySelector('.cat').textContent = CAT_LABEL[card.category] || card.category;
+    cap.querySelector('.cat').classList.add(cls);
+    cap.querySelector('.nm').textContent = `${card.name} · ${card.version}`;
+    cap.classList.add('on');
+
+    await wait(500);
+    setHint(shown < pulled.length ? 'Нажми, чтобы открыть следующую' : 'Нажми, чтобы увидеть все', true);
+    busy = false;
+  }
+
+  function showSummary() {
+    phase = 'summary';
+    stage.querySelectorAll('.card3d').forEach((e) => e.remove());
+    $('caption').classList.remove('on');
+    $('rays').classList.remove('on');
+    $('dots').classList.add('hide');
+    setHint('');
+
+    const box = document.createElement('div');
+    box.className = 'summary';
+    pulled.forEach((c, i) => {
+      const d = document.createElement('div');
+      d.className = `sc ${CAT_CLASS[c.category] || ''}`;
+      d.style.animationDelay = (i * 0.08) + 's';
+      const im = document.createElement('img');
+      im.src = imgUrl(c);
+      im.alt = `${c.name}, ${c.rating}`;
+      d.append(im);
+      box.append(d);
+    });
+    stage.append(box);
+
+    const more = state.packs > 0;
+    $('again').hidden = !more;
+    $('again').textContent = `Открыть ещё (${state.packs})`;
+    $('done').className = more ? 'btn btn-ghost' : 'btn btn-gold';
+    $('pack-actions').hidden = false;
+  }
+
+  packBox.addEventListener('click', (e) => { e.stopPropagation(); openPack(); });
+  stage.addEventListener('click', () => { if (phase === 'reveal') revealNext(); });
+  $('hint').addEventListener('click', () => { if (phase === 'reveal') revealNext(); });
+
+  function leavePack() {
+    if (phase === 'opening') return;          // ждём ответа сервера
+    if (phase === 'reveal') { busy = false; return showSummary(); }   // пропустить к итогу
+    show('home');
+    setTimeout(resetPack, 500);
+  }
+  $('pack-back').addEventListener('click', leavePack);
+  $('done').addEventListener('click', () => { haptic.tap(); show('home'); setTimeout(resetPack, 500); });
+  $('again').addEventListener('click', () => { haptic.tap(); resetPack(); });
+
+  // ---------- Кнопки главного экрана ----------
+  $('open-pack').addEventListener('click', () => {
+    haptic.tap('medium');
+    if (!inTelegram && !demo) return toast(ERRORS.no_telegram);
+    if (state.packs <= 0) return toast('Паки закончились');
+    resetPack();
+    show('pack');
+  });
   $('collection').addEventListener('click', () => { haptic.tap(); toast('⚽ Скоро появится'); });
 
   if (tg) {
@@ -239,7 +661,13 @@
     tg.expand();
     if (inTelegram) {
       try { tg.setHeaderColor('#1a1815'); tg.setBackgroundColor('#0f0e0c'); } catch (e) {}
+      tg.BackButton.onClick(leavePack);
     }
+  }
+
+  // Ссылка из старого сообщения бота может быть устаревшей — уточняем цифры у сервера.
+  if (inTelegram) {
+    api('state').then((d) => { state.packs = d.packs_left; state.cards = d.collection; renderCounts(); }).catch(() => {});
   }
 
   fitGreeting();
