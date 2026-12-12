@@ -9,7 +9,7 @@ import { BOT_TOKEN, DB, dbGet, dbHeaders, esc, plural } from "../_shared/common.
 const WEBHOOK_SECRET = Deno.env.get("WEBHOOK_SECRET") || "";
 const WEBAPP_URL = "https://baitemir777.github.io/card-collector/";
 const PACK_PRICE = 10;     // то же число в buy_pack в базе
-const SERIES = 10;         // вопросов в серии (то же число в quiz_next)
+const SERIES = 5;          // вопросов в серии (то же число в quiz_next)
 const USERNAME_RE = /^[\p{L}\p{N}_ .\-]{2,20}$/u;
 
 type User = {
@@ -84,17 +84,14 @@ async function cardCount(telegramId: number): Promise<number> {
 // ---------- Приветствие ----------
 
 async function menu(user: User): Promise<[string, Markup]> {
-  const n = user.packs_left, stars = user.coins;
-  const text = n > 0
-    ? `С возвращением в <b>Card Collector</b> ⚽\n\n` +
-      `Привет, <b>${esc(user.username)}</b>!\n` +
-      `🎁 У тебя <b>${n}</b> ${plural(n, "пак", "пака", "паков")}\n` +
-      `⭐ Звёзд: <b>${stars}</b>\n\n` +
-      `Открывай и собирай легенд футбола:`
-    : `🎁 Паки закончились\n\n` +
-      `Решай задания и получай ⭐\n` +
-      `1️⃣0️⃣⭐ = 1️⃣🎁\n` +
-      `У тебя: <b>${stars}/${PACK_PRICE}⭐</b>`;
+  const n = user.packs_left;
+  const text =
+    `С возвращением в <b>Card Collector</b>⚽\n\n` +
+    `Привет, <b>${esc(user.username)}</b>!\n` +
+    (n > 0 ? `🎁 Паки: <b>${n}</b>\n` : `🎁 Паки закончились\n`) +
+    `⭐ Звёзды: <b>${user.coins}</b>\n\n` +
+    `Решай задания и получай ⭐\n` +
+    `${PACK_PRICE}/⭐ = 1/🎁`;
 
   const query = new URLSearchParams({
     username: user.username, packs: String(n), cards: String(await cardCount(user.telegram_id)),
@@ -104,7 +101,7 @@ async function menu(user: User): Promise<[string, Markup]> {
       [{ text: "⚽ Открыть Card Collector", web_app: { url: `${WEBAPP_URL}?${query}` } }],
       [{ text: "🏆 Рейтинг игроков", callback_data: "rating" }],
       [{ text: "🎯 Задания", callback_data: "quiz" }],
-      [{ text: "Купить🎁", callback_data: "buy" }],
+      [{ text: "🎁 Купить пак", callback_data: "buy" }],
     ],
   }];
 }
@@ -114,33 +111,29 @@ async function refreshMenu(chatId: number, menuId: number, telegramId: number) {
   if (user && menuId) await edit(chatId, menuId, ...(await menu(user)));
 }
 
-const registeredText = (u: User) =>
-  `Отлично, <b>${esc(u.username)}</b>!\n\n` +
-  `Тебе подарено <b>${u.packs_left} ${plural(u.packs_left, "бесплатный пак", "бесплатных пака", "бесплатных паков")}</b> 🎁\n` +
-  `Открывай и собирай легенд футбола:`;
-
 // ---------- Рейтинг: сумма рейтингов карточек ----------
 
 const CLOSE = (data = "close"): Markup => ({ inline_keyboard: [[{ text: "✖️ Закрыть", callback_data: data }]] });
 
 async function ratingText(telegramId: number): Promise<string> {
-  type Row = { telegram_id: number; username: string; points: number; place: number };
-  const cols = "telegram_id,username,points,place";
+  type Row = { telegram_id: number; username: string; points: number; place: number; uniq: number };
+  const cols = "telegram_id,username,points,place,uniq";
   const top = await dbGet<Row>(`leaderboard?select=${cols}&order=place.asc,cards.desc,username.asc&limit=10`);
   if (!top.length) return "🏆 <b>Рейтинг игроков</b>\n\nПока никого нет.";
 
   const line = (r: Row) =>
-    `${r.telegram_id === telegramId ? "👉 " : ""}${r.place}  <b>${esc(r.username)}</b>  <b>${r.points}</b>`;
+    `${r.telegram_id === telegramId ? "👉 " : ""}${r.place} <b>${esc(r.username)}</b> — ` +
+    `${r.uniq}/200 карт · ${r.points} ${plural(r.points, "очко", "очка", "очков")}`;
   const lines = top.map(line);
   if (!top.some((r) => r.telegram_id === telegramId)) {
     const me = await dbGet<Row>(`leaderboard?select=${cols}&telegram_id=eq.${telegramId}`);
     if (me[0]) lines.push("…", line(me[0]));
   }
-  return `🏆 <b>Рейтинг игроков</b>\n<i>Очки — сумма рейтингов всех карточек</i>\n\n${lines.join("\n")}`;
+  return `🏆 <b>Рейтинг игроков</b>\n\n${lines.join("\n")}`;
 }
 
-// ---------- Задания: серия из 10 вопросов в одном сообщении ----------
-// В кнопках зашит id сообщения-приветствия, чтобы после «Закрыть» обновить в нём звёзды.
+// ---------- Задания: серия из 5 вопросов в одном сообщении, всегда с первого ----------
+// В кнопках зашит id сообщения-приветствия, чтобы после серии обновить в нём звёзды.
 
 const BANK = questions as Question[];
 
@@ -159,42 +152,28 @@ function pickQuestion(seen: number[] = []) {
   return { n: q.id, text: q.q, options, correct: options.indexOf(answer), answer, row: q.type === "tf" };
 }
 
-const stripe = (marks: string) => marks + "▫️".repeat(Math.max(0, SERIES - Array.from(marks).length));
-
-function summary(marks: string) {
-  const ok = Array.from(marks).filter((m) => m === "✅").length;
-  const bad = Array.from(marks).length - ok;
-  return `Готово! ✅${ok} ❌${bad} · +${ok}⭐\n\n${marks}`;
-}
-
-/** Показывает очередной вопрос серии: новым сообщением или в том же (quizId). */
+/** Показывает вопрос серии: первый — новым сообщением, следующие — в том же (quizId). */
 async function askQuestion(chatId: number, telegramId: number, menuId: number, quizId?: number) {
   const user = await getUser(telegramId);
   if (!user) return;
   const q = pickQuestion(user.quiz_seen);
   const qid = crypto.randomUUID().slice(0, 8);
   const res = await rpc<{ ok: boolean; num: number; marks: string; coins: number }>("quiz_next", {
-    p_telegram_id: telegramId, p_total: BANK.length,
+    p_telegram_id: telegramId, p_total: BANK.length, p_new: !quizId,
     p_question: { id: qid, n: q.n, correct: q.correct, answer: q.answer },
   });
-  const close = { text: "✖️ Закрыть", callback_data: `close:${menuId}` };
+  if (!res.ok) return;   // серия уже закончена (старое сообщение) — ничего не делаем
 
-  let text: string, markup: Markup;
-  if (!res.ok) {
-    text = `🎯 Сегодняшняя серия уже пройдена\n\n${summary(res.marks)}\n\nНовая серия — завтра!`;
-    markup = { inline_keyboard: [[close]] };
-  } else {
-    const buttons = q.options.map((o, i) => ({ text: o, callback_data: `qa:${qid}:${i}:${menuId}` }));
-    text = `🎯 Вопрос ${res.num}/${SERIES} · ${res.coins}⭐\n\n${q.text}\n\n${stripe(res.marks)}`;
-    markup = { inline_keyboard: [...(q.row ? [buttons] : buttons.map((b) => [b])), [close]] };
-  }
+  const buttons = q.options.map((o, i) => ({ text: o, callback_data: `qa:${qid}:${i}:${menuId}` }));
+  const text = `🎯 Вопрос ${res.num} · ${res.coins}⭐\n${res.marks ? res.marks + "\n" : ""}\n${q.text}`;
+  const markup = { inline_keyboard: q.row ? [buttons] : buttons.map((b) => [b]) };
   if (quizId) await edit(chatId, quizId, text, markup);
   else await send(chatId, text, markup);
 }
 
 async function handleAnswer(cbId: string, chatId: number, quizId: number, telegramId: number, data: string) {
   const [, qid, choice, menu = "0"] = data.split(":");
-  const res = await rpc<{ stale?: boolean; correct: boolean; answer: string; count: number; marks: string }>(
+  const res = await rpc<{ stale?: boolean; correct: boolean; answer: string; count: number; marks: string; coins: number }>(
     "quiz_answer", { p_telegram_id: telegramId, p_qid: qid, p_choice: Number(choice) },
   );
   if (res.stale) return answerCb(cbId, "Этот вопрос уже неактуален");
@@ -202,7 +181,8 @@ async function handleAnswer(cbId: string, chatId: number, quizId: number, telegr
   await answerCb(cbId, res.correct ? "✅ Верно! +1⭐" : `❌ Правильно: ${res.answer}`);
 
   if (res.count >= SERIES) {
-    await edit(chatId, quizId, summary(res.marks), CLOSE(`close:${menu}`));
+    await edit(chatId, quizId, `🎯 Готово! Всего ${res.coins}⭐\n${res.marks}`);   // без кнопок
+    if (Number(menu)) await refreshMenu(chatId, Number(menu), telegramId);
   } else {
     await askQuestion(chatId, telegramId, Number(menu), quizId);
   }
@@ -222,7 +202,10 @@ async function handleMessage(msg: any) {
   }
   // Новый игрок: /start или что-то не похожее на ник — просим ввести ник.
   if (!text || text.startsWith("/")) {
-    await send(chatId, "Добро пожаловать в <b>Card Collector</b> ⚽\n\nКак тебя называть в игре? Напиши свой ник.");
+    await send(chatId,
+      "Добро пожаловать в <b>Card Collector</b>⚽\n\n" +
+      "Собирай карточки легенд футбола, открывай паки и соревнуйся с друзьями.\n\n" +
+      "Как тебя называть в игре? Напиши свой ник.");
     return;
   }
   if (!USERNAME_RE.test(text)) {
@@ -231,7 +214,7 @@ async function handleMessage(msg: any) {
   }
   const created = await createUser(telegramId, text);
   console.log(`Новый пользователь: ${telegramId}`);
-  await send(chatId, registeredText(created), (await menu(created))[1]);
+  await send(chatId, ...(await menu(created)));
 }
 
 async function handleCallback(cb: any) {
